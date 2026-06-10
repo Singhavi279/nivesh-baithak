@@ -1,0 +1,23 @@
+.DS_Store
+Thumbs.db
+
+# Dependency/build folders if this static page later gets tooling.
+node_modules/
+dist/
+build/
+.cache/
+.parcel-cache/
+
+# Local environment and logs.
+.env
+.env.*
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Raw downloaded source logos; optimized production copies are committed.
+assets/initiative-logo-1.cms
+assets/initiative-logo-2.jpg
+assets/times-internet-logo.png
