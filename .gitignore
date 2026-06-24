@@ -21,3 +21,14 @@ pnpm-debug.log*
 assets/initiative-logo-1.cms
 assets/initiative-logo-2.jpg
 assets/times-internet-logo.png
+
+# Editor & tool config
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Agent config
+.agents/
+.gemini/

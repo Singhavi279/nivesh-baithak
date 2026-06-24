@@ -12,11 +12,14 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2323315f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f2b330' stroke-width='4'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-size='18' font-family='Georgia' font-weight='700' fill='%23fff8ed'%3ENB%3C/text%3E%3C/svg%3E"
     >
-    <link rel="preload" href="assets/bazaar-baithak-hero.webp" as="image" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/hero_slide_market.png" as="image" type="image/png">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <header class="site-header" aria-label="Primary">
+    <header class="site-header" id="site-header" aria-label="Primary">
       <a class="brand" href="#top" aria-label="Nivesh Baithak home">
         <span class="brand-logo" aria-hidden="true">
           <img src="assets/times-internet-logo-nav.png" alt="" width="180" height="52" decoding="async">
@@ -36,16 +39,65 @@
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
-        <img
-          class="hero-image"
-          src="assets/bazaar-baithak-hero.webp"
-          alt="Illustration of everyday investors learning together at a community baithak"
-          width="1280"
-          height="606"
-          fetchpriority="high"
-        >
+
+        <!-- Slider backgrounds -->
+        <div class="hero-slides" aria-hidden="true">
+          <div class="hero-slide hero-slide--market is-active">
+            <img src="assets/hero_slide_market.png" alt="Indian stock market and financial growth" width="1440" height="700" decoding="async">
+          </div>
+          <div class="hero-slide hero-slide--venue">
+            <img src="assets/hero_slide_venue.png" alt="Grand conference venue" width="1440" height="700" decoding="async">
+          </div>
+          <div class="hero-slide hero-slide--bharat">
+            <img src="assets/hero_slide_bharat.png" alt="India's economic growth and financial prosperity" width="1440" height="700" decoding="async">
+          </div>
+        </div>
+
         <div class="hero-overlay" aria-hidden="true"></div>
+
+        <!-- Slider nav -->
+        <div class="hero-slider-dots" aria-label="Hero slides" role="tablist">
+          <button class="slider-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1" data-slide="0"></button>
+          <button class="slider-dot" role="tab" aria-selected="false" aria-label="Slide 2" data-slide="1"></button>
+          <button class="slider-dot" role="tab" aria-selected="false" aria-label="Slide 3" data-slide="2"></button>
+        </div>
+
+        <!-- Scroll hint -->
+        <div class="hero-scroll-hint" aria-hidden="true">
+          <span>Scroll</span>
+          <svg width="16" height="22" viewBox="0 0 16 22" fill="none">
+            <rect x="1" y="1" width="14" height="20" rx="7" stroke="currentColor" stroke-width="1.5"/>
+            <circle class="scroll-dot" cx="8" cy="7" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+
         <div class="container hero-inner">
+          <!-- Countdown -->
+          <div class="hero-countdown" id="hero-countdown" data-countdown-target="2026-09-27T09:30:00" aria-label="Countdown to event">
+            <span class="countdown-eyebrow">Event countdown</span>
+            <div class="countdown-units">
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-months">--</span>
+                <span class="countdown-unit-label">Months</span>
+              </div>
+              <span class="countdown-colon" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-days">--</span>
+                <span class="countdown-unit-label">Days</span>
+              </div>
+              <span class="countdown-colon" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-hours">--</span>
+                <span class="countdown-unit-label">Hours</span>
+              </div>
+              <span class="countdown-colon" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-mins">--</span>
+                <span class="countdown-unit-label">Minutes</span>
+              </div>
+            </div>
+          </div>
+
           <div class="initiative-line" aria-label="An initiative by Times Internet Languages Live and ET Hindi">
             <span>An initiative by</span>
             <span class="initiative-logos">
@@ -90,7 +142,28 @@
         </div>
       </section>
 
-      <section class="trust-strip" aria-label="Event principles">
+      <!-- Benefits highlight strip -->
+      <section class="benefits-strip" aria-label="Key event highlights">
+        <div class="benefits-track" role="list">
+          <span role="listitem"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10l-3.6 1.9.7-4L2.2 5.2l4-.6z" fill="#f2b330"/></svg>Masterclasses by Market Experts</span>
+          <span role="listitem"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10l-3.6 1.9.7-4L2.2 5.2l4-.6z" fill="#f2b330"/></svg>Insightful Panel Discussions</span>
+          <span role="listitem"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10l-3.6 1.9.7-4L2.2 5.2l4-.6z" fill="#f2b330"/></svg>Interactive Q&amp;A Sessions</span>
+          <span role="listitem"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10l-3.6 1.9.7-4L2.2 5.2l4-.6z" fill="#f2b330"/></svg>Award Night</span>
+          <span role="listitem"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10l-3.6 1.9.7-4L2.2 5.2l4-.6z" fill="#f2b330"/></svg>Networking Dinner</span>
+          <span role="listitem"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10l-3.6 1.9.7-4L2.2 5.2l4-.6z" fill="#f2b330"/></svg>Exclusive Market Strategy Insights</span>
+          <span role="listitem"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10l-3.6 1.9.7-4L2.2 5.2l4-.6z" fill="#f2b330"/></svg>Connect with Investors &amp; Industry Leaders</span>
+          <!-- duplicated for seamless loop -->
+          <span role="listitem" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10l-3.6 1.9.7-4L2.2 5.2l4-.6z" fill="#f2b330"/></svg>Masterclasses by Market Experts</span>
+          <span role="listitem" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10l-3.6 1.9.7-4L2.2 5.2l4-.6z" fill="#f2b330"/></svg>Insightful Panel Discussions</span>
+          <span role="listitem" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10l-3.6 1.9.7-4L2.2 5.2l4-.6z" fill="#f2b330"/></svg>Interactive Q&amp;A Sessions</span>
+          <span role="listitem" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10l-3.6 1.9.7-4L2.2 5.2l4-.6z" fill="#f2b330"/></svg>Award Night</span>
+          <span role="listitem" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10l-3.6 1.9.7-4L2.2 5.2l4-.6z" fill="#f2b330"/></svg>Networking Dinner</span>
+          <span role="listitem" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10l-3.6 1.9.7-4L2.2 5.2l4-.6z" fill="#f2b330"/></svg>Exclusive Market Strategy Insights</span>
+          <span role="listitem" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.6 4 .6-2.9 2.8.7 4L8 10l-3.6 1.9.7-4L2.2 5.2l4-.6z" fill="#f2b330"/></svg>Connect with Investors &amp; Industry Leaders</span>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Event principles" data-reveal>
         <div class="container trust-list">
           <span>Simple Hindi-first learning</span>
           <span>Expert-led sessions</span>
@@ -101,11 +174,11 @@
 
       <section class="section why-section" aria-labelledby="why-title">
         <div class="container two-column">
-          <div>
+          <div data-reveal>
             <p class="section-kicker">Why Nivesh Baithak?</p>
             <h2 id="why-title">Market ko blindly follow nahi karna. Market ko samajhna hai.</h2>
           </div>
-          <div class="text-stack">
+          <div class="text-stack" data-reveal data-delay="2">
             <p>
               Market kabhi upar jaata hai, kabhi neeche. Kabhi news darati hai,
               kabhi social media FOMO create karta hai, aur kabhi WhatsApp par
@@ -121,7 +194,7 @@
       </section>
 
       <section class="belief-band" aria-labelledby="belief-title">
-        <div class="container belief-inner">
+        <div class="container belief-inner" data-reveal>
           <p class="section-kicker">The Big Belief</p>
           <h2 id="belief-title">
             Smart money decisions should not depend on your English, your
@@ -136,39 +209,40 @@
 
       <section class="section" id="learn" aria-labelledby="learn-title">
         <div class="container">
-          <div class="section-heading">
+          <div class="section-heading" data-reveal>
             <p class="section-kicker">What You Will Learn</p>
-            <h2 id="learn-title">Money decisions ke pehle jo samajh zaroori hai.</h2>
+            <h2 id="learn-title">Baat paise ki, aasan bhasha mein.</h2>
           </div>
 
+          <div class="mobile-swipe-hint" aria-hidden="true"><span>Swipe to explore</span> &rarr;</div>
           <div class="learning-grid">
-            <article>
-              <span aria-hidden="true">01</span>
+            <article data-reveal data-delay="1">
+              <img src="assets/learn_1.png" alt="" class="learning-icon" width="64" height="64">
               <h3>Market volatility</h3>
               <p>Market girta hai toh panic kyun hota hai, aur usse kaise handle karein.</p>
             </article>
-            <article>
-              <span aria-hidden="true">02</span>
+            <article data-reveal data-delay="2">
+              <img src="assets/learn_2.png" alt="" class="learning-icon" width="64" height="64">
               <h3>SIP and discipline</h3>
               <p>SIP continue, pause ya rethink karne se pehle kya samajhna chahiye.</p>
             </article>
-            <article>
-              <span aria-hidden="true">03</span>
-              <h3>Risk ka simple meaning</h3>
-              <p>Risk sirf loss nahi hota. Wrong expectations bhi risk hain.</p>
+            <article data-reveal data-delay="3">
+              <img src="assets/learn_3.png" alt="" class="learning-icon" width="64" height="64">
+              <h3>Understanding the Risk-Reward Ratio</h3>
+              <p>Risk sirf loss nahi hota. Return ke saath risk ko balance karna seekhein.</p>
             </article>
-            <article>
-              <span aria-hidden="true">04</span>
+            <article data-reveal data-delay="4">
+              <img src="assets/learn_4.png" alt="" class="learning-icon" width="64" height="64">
               <h3>Funds, ETFs and stocks</h3>
               <p>Mutual funds, ETFs, stocks and asset allocation ke practical basics.</p>
             </article>
-            <article>
-              <span aria-hidden="true">05</span>
-              <h3>Trends without FOMO</h3>
-              <p>Sector trends ko blindly follow kyun nahi karna chahiye.</p>
+            <article data-reveal data-delay="5">
+              <img src="assets/learn_5.png" alt="" class="learning-icon" width="64" height="64">
+              <h3>How to Manage Profit and Loss</h3>
+              <p>Profit mein greedy aur loss mein panic — yeh cycle kaise todein.</p>
             </article>
-            <article>
-              <span aria-hidden="true">06</span>
+            <article data-reveal data-delay="6">
+              <img src="assets/learn_6.png" alt="" class="learning-icon" width="64" height="64">
               <h3>Fraud and fake tips</h3>
               <p>Fake tips, frauds and unverified advice se kaise bachein.</p>
             </article>
@@ -178,33 +252,40 @@
 
       <section class="section audience-section" aria-labelledby="audience-title">
         <div class="container">
-          <div class="section-heading">
+          <div class="section-heading" data-reveal>
             <p class="section-kicker">Who Is This For?</p>
             <h2 id="audience-title">Everyday investors, first salary se future planning tak.</h2>
           </div>
 
+          <div class="mobile-swipe-hint" aria-hidden="true"><span>Swipe to explore</span> &rarr;</div>
           <div class="audience-grid">
-            <article>
+            <article data-reveal data-delay="1">
+              <img src="assets/audience_1.png" alt="" class="audience-icon" width="64" height="64">
               <h3>Salaried professionals</h3>
               <p>Salary se SIP, insurance, tax-saving aur future planning kar rahe hain.</p>
             </article>
             <article>
+              <img src="assets/audience_2.png" alt="" class="audience-icon" width="64" height="64">
               <h3>First-time investors</h3>
               <p>Investing start karna chahte hain, par finance language confusing lagti hai.</p>
             </article>
             <article>
+              <img src="assets/audience_3.png" alt="" class="audience-icon" width="64" height="64">
               <h3>Women investors</h3>
               <p>Apne money decisions mein confidence aur clarity chahti hain.</p>
             </article>
             <article>
+              <img src="assets/audience_4.png" alt="" class="audience-icon" width="64" height="64">
               <h3>Young earners</h3>
               <p>Pehli job, first salary aur first investment ke phase mein hain.</p>
             </article>
             <article>
+              <img src="assets/audience_5.png" alt="" class="audience-icon" width="64" height="64">
               <h3>Business owners</h3>
               <p>Income aur savings ko better plan karna chahte hain.</p>
             </article>
             <article>
+              <img src="assets/audience_6.png" alt="" class="audience-icon" width="64" height="64">
               <h3>Existing investors</h3>
               <p>Market ups and downs mein panic, FOMO aur random tips se bachna chahte hain.</p>
             </article>
@@ -212,66 +293,225 @@
         </div>
       </section>
 
-      <section class="section experience-section" aria-labelledby="experience-title">
+      <section class="section speakers-section" aria-labelledby="speakers-title">
         <div class="container">
-          <div class="section-heading">
-            <p class="section-kicker">Event Ka Experience</p>
-            <h2 id="experience-title">Basics se live Q&amp;A tak, ek practical learning baithak.</h2>
+          <div class="section-heading" data-reveal>
+            <p class="section-kicker">Participating Experts</p>
+            <h2 id="speakers-title">Learn directly from India's leading market minds.</h2>
           </div>
 
-          <ol class="experience-list">
-            <li>
-              <strong>Bazaar Ko Samjho</strong>
-              <span>Market volatility, risk, investor behaviour aur long-term thinking ko simple tareeke se samjhein.</span>
-            </li>
-            <li>
-              <strong>SIP, Risk Aur Discipline</strong>
-              <span>Discipline, goals aur time horizon SIP decisions mein kaise matter karte hain.</span>
-            </li>
-            <li>
-              <strong>Market Trends Without FOMO</strong>
-              <span>Infrastructure, defence, manufacturing, consumption aur renewables jaise sectors ko FOMO ke bina samjhein.</span>
-            </li>
-            <li>
-              <strong>Meri Galti, Meri Seekh</strong>
-              <span>Panic selling, FOMO buying aur product samjhe bina invest karne wali common galtiyon se seekh.</span>
-            </li>
-            <li>
-              <strong>Ask the Experts</strong>
-              <span>Moderated live Q&amp;A jahan answers simple, responsible aur education-first format mein milenge.</span>
-            </li>
-            <li>
-              <strong>30-Day Investor Learning Checklist</strong>
-              <span>Event ke baad learning continue karne ke liye practical 30-day checklist.</span>
-            </li>
-          </ol>
+          <div class="mobile-swipe-hint" aria-hidden="true"><span>Swipe to explore</span> &rarr;</div>
+          <div class="speakers-grid">
+
+            <article class="speaker-card" data-reveal data-delay="1">
+              <img src="assets/speaker_1.png" alt="Priya Sharma" class="speaker-avatar-img" width="120" height="120">
+              <div class="speaker-body">
+                <div class="speaker-expertise-tag">Market Volatility &amp; Behavioural Finance</div>
+                <h3 class="speaker-name">Priya Sharma</h3>
+                <p class="speaker-designation">Chief Investment Officer — Apex Asset Management</p>
+                <p class="speaker-bio">Over 18 years managing large-cap equity portfolios. Known for translating complex market cycles into simple investor frameworks across Hindi media.</p>
+              </div>
+            </article>
+
+            <article class="speaker-card" data-reveal data-delay="2">
+              <img src="assets/speaker_2.png" alt="Rajesh Mehta" class="speaker-avatar-img" width="120" height="120">
+              <div class="speaker-body">
+                <div class="speaker-expertise-tag">Mutual Funds &amp; SIP Strategy</div>
+                <h3 class="speaker-name">Rajesh Mehta</h3>
+                <p class="speaker-designation">Senior Fund Manager — Horizon Mutual Fund</p>
+                <p class="speaker-bio">Pioneer of goal-based SIP investing in India. Has guided over 2 lakh retail investors through market downturns without panic exits.</p>
+              </div>
+            </article>
+
+            <article class="speaker-card" data-reveal data-delay="3">
+              <img src="assets/speaker_3.png" alt="Anita Desai" class="speaker-avatar-img" width="120" height="120">
+              <div class="speaker-body">
+                <div class="speaker-expertise-tag">Risk Management &amp; Financial Planning</div>
+                <h3 class="speaker-name">Anita Desai</h3>
+                <p class="speaker-designation">SEBI-Registered Investment Adviser &amp; CFP</p>
+                <p class="speaker-bio">Specialist in risk profiling for first-time investors. Runs financial literacy workshops in tier-2 cities and is a frequent voice on ET Hindi.</p>
+              </div>
+            </article>
+
+            <article class="speaker-card" data-reveal data-delay="4">
+              <img src="assets/speaker_4.png" alt="Vikram Singh" class="speaker-avatar-img" width="120" height="120">
+              <div class="speaker-body">
+                <div class="speaker-expertise-tag">Equity Research &amp; Sector Trends</div>
+                <h3 class="speaker-name">Vikram Singh</h3>
+                <p class="speaker-designation">Head of Equity Research — BrightStar Securities</p>
+                <p class="speaker-bio">15 years decoding Nifty sector rotations. Passionate about cutting through analyst jargon to give retail investors a clear, unbiased view of the market.</p>
+              </div>
+            </article>
+
+            <article class="speaker-card" data-reveal data-delay="5">
+              <img src="assets/speaker_5.png" alt="Neha Kapoor" class="speaker-avatar-img" width="120" height="120">
+              <div class="speaker-body">
+                <div class="speaker-expertise-tag">Personal Finance &amp; Women Investors</div>
+                <h3 class="speaker-name">Neha Kapoor</h3>
+                <p class="speaker-designation">Founder — MoneyWise India &amp; Certified Financial Coach</p>
+                <p class="speaker-bio">Has coached 50,000+ women to take charge of their financial decisions. Author of <em>Paise Ki Baat</em>, India's bestselling personal finance book in Hindi.</p>
+              </div>
+            </article>
+
+            <article class="speaker-card" data-reveal data-delay="6">
+              <img src="assets/speaker_6.png" alt="Arun Kumar" class="speaker-avatar-img" width="120" height="120">
+              <div class="speaker-body">
+                <div class="speaker-expertise-tag">Investor Behaviour &amp; Fraud Awareness</div>
+                <h3 class="speaker-name">Arun Kumar</h3>
+                <p class="speaker-designation">Founder — FinEdu India &amp; Former SEBI Education Panel Member</p>
+                <p class="speaker-bio">Dedicated 12 years to exposing investment frauds and building fraud-awareness programs. Trusted voice for everyday investors navigating WhatsApp tips and fake schemes.</p>
+              </div>
+            </article>
+
+          </div>
         </div>
       </section>
 
-      <section class="no-tips-section" aria-labelledby="no-tips-title">
-        <div class="container no-tips-inner">
-          <div>
-            <p class="section-kicker">What This Event Will Not Do</p>
-            <h2 id="no-tips-title">This is not a tips event.</h2>
-            <p>
-              Nivesh Baithak is for learning, awareness and better financial
-              understanding. No personal investment advice will be provided.
-            </p>
+      <section class="pricing-section" aria-labelledby="pricing-title">
+        <div class="container">
+
+          <div class="section-heading pricing-heading">
+            <p class="section-kicker">Ticket Categories</p>
+            <h2 id="pricing-title">Choose the experience that's right for you.</h2>
+            <p class="pricing-subhead">All tickets include full access to masterclasses, panel discussions and investor education sessions.</p>
           </div>
-          <ul class="no-list" aria-label="Not provided at Nivesh Baithak">
-            <li>Stock buy, sell or hold calls</li>
-            <li>Guaranteed return claims</li>
-            <li>Personal portfolio advice</li>
-            <li>"Sure-shot" investment ideas</li>
-            <li>Trading tips</li>
-            <li>Assured profit strategies</li>
-          </ul>
+
+          <!-- Early Bird Banner -->
+          <div class="early-bird-banner" role="alert" aria-label="Early Bird Offer">
+            <span class="early-bird-flame" aria-hidden="true">🔥</span>
+            <div class="early-bird-copy">
+              <strong>Early Bird Offer — Limited Seats</strong>
+              <span>Book now and save up to ₹500 on all ticket categories. Prices increase once the early bird window closes.</span>
+            </div>
+            <div class="early-bird-countdown-wrap" aria-label="Offer ends in">
+              <span class="early-bird-label">Offer ends in</span>
+              <div class="early-bird-timer">
+                <span id="eb-days">--</span>d &nbsp;<span id="eb-hours">--</span>h &nbsp;<span id="eb-mins">--</span>m
+              </div>
+            </div>
+          </div>
+
+          <!-- Pricing Cards -->
+          <div class="mobile-swipe-hint" aria-hidden="true"><span>Swipe to explore</span> &rarr;</div>
+          <div class="pricing-grid">
+
+            <!-- Tier 1 -->
+            <article class="pricing-card" aria-labelledby="tier1-title">
+              <div class="pricing-card-header">
+                <p class="tier-label">Learner Pass</p>
+                <div class="tier-price">
+                  <span class="tier-currency">₹</span><span class="tier-amount">499</span>
+                </div>
+                <p class="tier-orig-price">Early Bird: <s>₹999</s> → <strong>₹499</strong></p>
+                <p class="tier-tagline">Perfect for first-time investors and curious beginners.</p>
+              </div>
+              <ul class="tier-benefits" aria-label="Included in Learner Pass">
+                <li><span class="check" aria-hidden="true">✓</span>All masterclass sessions</li>
+                <li><span class="check" aria-hidden="true">✓</span>Interactive Q&amp;A participation</li>
+                <li><span class="check" aria-hidden="true">✓</span>30-Day Investor Learning Checklist</li>
+                <li><span class="check" aria-hidden="true">✓</span>Event kit &amp; study material</li>
+                <li><span class="check" aria-hidden="true">✓</span>Digital participation certificate</li>
+              </ul>
+              <details class="tier-details">
+                <summary>View full deliverables</summary>
+                <ul class="tier-details-list">
+                  <li>Entry to all educational sessions (9:30 AM – 3:00 PM)</li>
+                  <li>Welcome tea &amp; refreshments during breaks</li>
+                  <li>Investor quiz &amp; poll participation</li>
+                  <li>Access to event slide decks (post-event PDF)</li>
+                  <li>30-day investor learning checklist booklet</li>
+                  <li>Digital certificate of participation</li>
+                  <li>Exclusive Nivesh Baithak event kit</li>
+                  <li>General seating (first-come basis)</li>
+                </ul>
+              </details>
+              <button class="button tier-cta tier-cta--base" type="button" data-open-modal="register">
+                Register at ₹499
+              </button>
+            </article>
+
+            <!-- Tier 2 — Recommended -->
+            <article class="pricing-card pricing-card--featured" aria-labelledby="tier2-title">
+              <div class="featured-badge">Most Popular</div>
+              <div class="pricing-card-header">
+                <p class="tier-label">Insight Pass</p>
+                <div class="tier-price">
+                  <span class="tier-currency">₹</span><span class="tier-amount">999</span>
+                </div>
+                <p class="tier-orig-price">Early Bird: <s>₹1,499</s> → <strong>₹999</strong></p>
+                <p class="tier-tagline">For serious learners who want deeper access and expert interaction.</p>
+              </div>
+              <ul class="tier-benefits" aria-label="Included in Insight Pass">
+                <li><span class="check" aria-hidden="true">✓</span>Everything in Learner Pass</li>
+                <li><span class="check" aria-hidden="true">✓</span>Networking lunch with attendees</li>
+                <li><span class="check" aria-hidden="true">✓</span>Expert interaction slot (post-session)</li>
+                <li><span class="check" aria-hidden="true">✓</span>Priority Q&amp;A seating</li>
+                <li><span class="check" aria-hidden="true">✓</span>Exclusive market strategy booklet</li>
+              </ul>
+              <details class="tier-details">
+                <summary>View full deliverables</summary>
+                <ul class="tier-details-list">
+                  <li>All Learner Pass deliverables</li>
+                  <li>Networking lunch with fellow investors</li>
+                  <li>Dedicated expert interaction slot (15 min, post-session)</li>
+                  <li>Priority front-row seating</li>
+                  <li>Exclusive market strategy insights booklet</li>
+                  <li>Panel discussion access &amp; backstage networking</li>
+                  <li>Investor peer-group WhatsApp community access (90 days)</li>
+                  <li>Recorded session highlights (post-event)</li>
+                </ul>
+              </details>
+              <button class="button tier-cta tier-cta--featured" type="button" data-open-modal="register">
+                Register at ₹999
+              </button>
+            </article>
+
+            <!-- Tier 3 -->
+            <article class="pricing-card" aria-labelledby="tier3-title">
+              <div class="pricing-card-header">
+                <p class="tier-label">Elite Pass</p>
+                <div class="tier-price">
+                  <span class="tier-currency">₹</span><span class="tier-amount">1,499</span>
+                </div>
+                <p class="tier-orig-price">Early Bird: <s>₹1,999</s> → <strong>₹1,499</strong></p>
+                <p class="tier-tagline">The complete premium experience including Award Night &amp; Networking Dinner.</p>
+              </div>
+              <ul class="tier-benefits" aria-label="Included in Elite Pass">
+                <li><span class="check" aria-hidden="true">✓</span>Everything in Insight Pass</li>
+                <li><span class="check" aria-hidden="true">✓</span>Award Night access</li>
+                <li><span class="check" aria-hidden="true">✓</span>Networking Dinner with speakers</li>
+                <li><span class="check" aria-hidden="true">✓</span>VIP reserved seating</li>
+                <li><span class="check" aria-hidden="true">✓</span>Meet &amp; greet with all experts</li>
+              </ul>
+              <details class="tier-details">
+                <summary>View full deliverables</summary>
+                <ul class="tier-details-list">
+                  <li>All Insight Pass deliverables</li>
+                  <li>VIP reserved seating (front row, name-tagged)</li>
+                  <li>Award Night — full access including ceremonies</li>
+                  <li>Networking Dinner with expert speakers</li>
+                  <li>Exclusive 1-on-1 meet &amp; greet with all 6 speakers</li>
+                  <li>Signed copy of event publications</li>
+                  <li>Featured in post-event digital gallery</li>
+                  <li>Investor peer-group community access (1 year)</li>
+                  <li>Priority access to future Nivesh Baithak editions</li>
+                </ul>
+              </details>
+              <button class="button tier-cta tier-cta--base" type="button" data-open-modal="register">
+                Register at ₹1,499
+              </button>
+            </article>
+
+          </div>
+
+          <p class="pricing-note">* Prices are inclusive of all taxes. Seats are limited and allocated on a first-come, first-served basis. No personal investment advice will be provided at this event.</p>
+
         </div>
       </section>
 
       <section class="section agenda-section" id="agenda" aria-labelledby="agenda-title">
         <div class="container">
-          <div class="section-heading">
+          <div class="section-heading" data-reveal>
             <p class="section-kicker">Agenda</p>
             <h2 id="agenda-title">9:30 AM se lunch and networking tak.</h2>
           </div>
@@ -294,7 +534,7 @@
 
       <section class="register-band" aria-labelledby="register-title">
         <div class="container register-inner">
-          <div>
+          <div data-reveal>
             <p class="section-kicker">Register for Nivesh Baithak</p>
             <h2 id="register-title">Paise ko samajhne ki journey yahin se shuru karein.</h2>
             <p>
@@ -308,45 +548,362 @@
         </div>
       </section>
 
-      <section class="section faq-section" aria-labelledby="faq-title">
+      <section class="section faq-section" id="faq" aria-labelledby="faq-title">
         <div class="container">
-          <div class="section-heading">
-            <p class="section-kicker">FAQ</p>
-            <h2 id="faq-title">Common questions, simple answers.</h2>
+
+          <div class="faq-header">
+            <div class="section-heading" data-reveal>
+              <p class="section-kicker">Frequently Asked Questions</p>
+              <h2 id="faq-title">Everything you need to know, answered simply.</h2>
+              <p class="faq-intro">Browse by category or search through all questions below. Detailed answers to every query — about the event, speakers, tickets, venue, and registration.</p>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="faq-tabs" role="tablist" aria-label="FAQ categories">
+              <button class="faq-tab is-active" role="tab" aria-selected="true" data-faq-cat="all">All</button>
+              <button class="faq-tab" role="tab" aria-selected="false" data-faq-cat="event">Event</button>
+              <button class="faq-tab" role="tab" aria-selected="false" data-faq-cat="speakers">Speakers</button>
+              <button class="faq-tab" role="tab" aria-selected="false" data-faq-cat="tickets">Tickets &amp; Pricing</button>
+              <button class="faq-tab" role="tab" aria-selected="false" data-faq-cat="benefits">Benefits</button>
+              <button class="faq-tab" role="tab" aria-selected="false" data-faq-cat="venue">Venue</button>
+              <button class="faq-tab" role="tab" aria-selected="false" data-faq-cat="registration">Registration</button>
+            </div>
           </div>
 
-          <div class="faq-list">
-            <details>
-              <summary>Kya yeh event beginners ke liye hai?</summary>
-              <p>Yes. Nivesh Baithak beginners, first-time investors and regular retail investors sabke liye designed hai.</p>
-            </details>
-            <details>
-              <summary>Kya yahan stock tips milenge?</summary>
-              <p>No. This is not a stock tips event. No buy, sell or hold recommendations will be given.</p>
-            </details>
-            <details>
-              <summary>Kya event Hindi mein hoga?</summary>
-              <p>Yes. Event Hindi-first hoga, with simple English market terms where needed.</p>
-            </details>
-            <details>
-              <summary>Kya mujhe investment advice milegi?</summary>
-              <p>No. Event mein general investor education milegi. Personal investment advice nahi di jayegi.</p>
-            </details>
-            <details>
-              <summary>Kya main apne questions pooch sakta/sakti hoon?</summary>
-              <p>Yes. Live Q&amp;A hoga, but answers education-first format mein honge, personal portfolio advice ke roop mein nahi.</p>
-            </details>
-            <details>
-              <summary>Kya lunch included hai?</summary>
-              <p>Lunch plan final ticket details ke saath confirm kiya jayega.</p>
-            </details>
+          <div class="faq-list" id="faq-list">
+
+            <!-- ─ Event ─ -->
+            <div class="faq-group" data-faq-cat="event">
+              <h3 class="faq-group-label">
+                <span class="faq-group-icon" aria-hidden="true">📅</span> About the Event
+              </h3>
+              <details class="faq-item">
+                <summary>Nivesh Baithak kya hai aur yeh kiske liye hai?</summary>
+                <div class="faq-answer">
+                  <p>Nivesh Baithak ek Hindi-first investor education event hai, jo everyday investors ke liye design kiya gaya hai — beginners se lekar existing investors tak. Yahan market, SIP, risk aur mutual funds ke basics simple language mein samjhaye jaate hain.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kya yeh event beginners ke liye bhi suitable hai?</summary>
+                <div class="faq-answer">
+                  <p>Bilkul. Nivesh Baithak specifically first-time investors aur beginners ko dhyan mein rakh kar design kiya gaya hai. Koi prior knowledge required nahi hai — sirf seekhne ki iccha chahiye.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kya event Hindi mein conduct hoga?</summary>
+                <div class="faq-answer">
+                  <p>Yes. Event primarily Hindi mein hoga. Where necessary, simple English financial terms use kiye jayenge — lekin hamesha clear Hindi explanation ke saath. Koi bhi technical jargon bina explanation ke use nahi hoga.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Event ka format kya hai — online ya offline?</summary>
+                <div class="faq-answer">
+                  <p>Nivesh Baithak ek fully offline event hai, held in Delhi NCR. In-person attendance se aapko expert interaction, live Q&amp;A, networking aur full immersive experience milega. Online streaming ka plan abhi nahi hai.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kya event mein stock tips diye jayenge?</summary>
+                <div class="faq-answer">
+                  <p>Nahi — bilkul nahi. Nivesh Baithak ek strictly education-first event hai. Koi bhi stock buy/sell/hold recommendations, personal portfolio advice, ya assured return claims nahi diye jayenge. Yeh ek learning event hai, tips event nahi.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Event kitne ghante ka hoga?</summary>
+                <div class="faq-answer">
+                  <p>Event 9:30 AM se 3:00 PM tak chalta hai — approximately saade paanch ghante. Iske baad Elite Pass holders ke liye Award Night aur Networking Dinner ka alag schedule hoga.</p>
+                </div>
+              </details>
+            </div>
+
+            <!-- ─ Speakers ─ -->
+            <div class="faq-group" data-faq-cat="speakers">
+              <h3 class="faq-group-label">
+                <span class="faq-group-icon" aria-hidden="true">🎤</span> Speakers &amp; Experts
+              </h3>
+              <details class="faq-item">
+                <summary>Kaun log speakers honge Nivesh Baithak mein?</summary>
+                <div class="faq-answer">
+                  <p>Nivesh Baithak mein India ke leading market experts, SEBI-registered advisers, senior fund managers, aur certified financial planners participate karenge. Speaker list confirm hone par officially announce ki jayegi.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kya main speakers se directly baat kar sakta/sakti hoon?</summary>
+                <div class="faq-answer">
+                  <p>Insight Pass holders ko post-session dedicated expert interaction slot milega. Elite Pass holders ko meet &amp; greet ka exclusive opportunity milega jahan aap sabhi speakers se personally milenge. Learner Pass holders live Q&amp;A mein participate kar sakte hain.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kya speakers SEBI-registered hain?</summary>
+                <div class="faq-answer">
+                  <p>Hamare speakers India ke top financial professionals hain — jisme SEBI-registered advisers, certified financial planners, aur senior industry veterans shamil hain. Final speaker confirmations event ke paas announce ki jayengi.</p>
+                </div>
+              </details>
+            </div>
+
+            <!-- ─ Tickets ─ -->
+            <div class="faq-group" data-faq-cat="tickets">
+              <h3 class="faq-group-label">
+                <span class="faq-group-icon" aria-hidden="true">🎟️</span> Tickets &amp; Pricing
+              </h3>
+              <details class="faq-item">
+                <summary>Teen ticket categories kya hain aur unme kya difference hai?</summary>
+                <div class="faq-answer">
+                  <p><strong>Learner Pass (₹499)</strong> — All sessions, 30-day checklist, digital certificate, event kit.</p>
+                  <p><strong>Insight Pass (₹999)</strong> — Learner Pass ke saath networking lunch, expert interaction slot, priority seating, strategy booklet aur community access.</p>
+                  <p><strong>Elite Pass (₹1,499)</strong> — Insight Pass ke saath Award Night, Networking Dinner, VIP seating, meet &amp; greet with all speakers.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Early Bird Offer kab tak available hai?</summary>
+                <div class="faq-answer">
+                  <p>Early Bird pricing limited time ke liye available hai. Offer window close hone ke baad prices regular tier mein shift ho jayenge. Jaldi book karein — seats limited hain aur first-come, first-served basis par allocated hote hain.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kya group discounts available hain?</summary>
+                <div class="faq-answer">
+                  <p>5 ya usse zyada attendees ke groups ke liye special pricing available ho sakti hai. Group bookings ke liye partner form fill karein ya hamen directly contact karein.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kya ticket refundable hai?</summary>
+                <div class="faq-answer">
+                  <p>Refund aur cancellation policy final registration portal launch hone par detail mein share ki jayegi. Tab tak registration interest form fill karte waqt terms carefully padh lein.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kya ticket transfer kiya ja sakta hai kisi doosre ko?</summary>
+                <div class="faq-answer">
+                  <p>Ticket transfer policy final registration portal ke launch par announce ki jayegi. Please event ke qarib official communication check karte rahein.</p>
+                </div>
+              </details>
+            </div>
+
+            <!-- ─ Benefits ─ -->
+            <div class="faq-group" data-faq-cat="benefits">
+              <h3 class="faq-group-label">
+                <span class="faq-group-icon" aria-hidden="true">🏆</span> Benefits &amp; Takeaways
+              </h3>
+              <details class="faq-item">
+                <summary>Event attend karne ke baad mujhe kya milega?</summary>
+                <div class="faq-answer">
+                  <p>Aap event se le jaayenge: clearer market understanding, risk-reward ka practical framework, SIP aur discipline ke baare mein sharper perspective, fraud se bachne ke tools, aur 30-day investor learning checklist. Sabse important — ek investor community se direct connection.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kya participation certificate milega?</summary>
+                <div class="faq-answer">
+                  <p>Haan. Sabhi ticket holders ko digital participation certificate milega. Elite Pass holders ko physical signed copy bhi milegi.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>30-Day Investor Learning Checklist kya hai?</summary>
+                <div class="faq-answer">
+                  <p>Yeh ek structured post-event resource hai jo aapki learning ko agle 30 din tak continue rakhta hai. Daily action items, reading suggestions aur reflection prompts included hain — taaki event ki insights long-term habits mein badal sakein.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kya session recordings baad mein milenge?</summary>
+                <div class="faq-answer">
+                  <p>Insight aur Elite Pass holders ko curated session highlights (PDF + select video clips) post-event share kiye jayenge. Full live recording available nahi hogi, isliye in-person attendance recommended hai.</p>
+                </div>
+              </details>
+            </div>
+
+            <!-- ─ Venue ─ -->
+            <div class="faq-group" data-faq-cat="venue">
+              <h3 class="faq-group-label">
+                <span class="faq-group-icon" aria-hidden="true">📍</span> Venue &amp; Logistics
+              </h3>
+              <details class="faq-item">
+                <summary>Event kahan hoga?</summary>
+                <div class="faq-answer">
+                  <p>Nivesh Baithak Delhi NCR mein host kiya jayega. Exact venue — including Bharat Mandapam availability — final confirmation ke baad officially announce kiya jayega. Registered attendees ko email notification milegi.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Parking aur transport facilities kya hogi?</summary>
+                <div class="faq-answer">
+                  <p>Venue details confirm hone par parking, metro connectivity aur transport guidance share ki jayegi. Hum recommend karte hain ki public transport use karein for a smooth experience.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kya event wheelchair-accessible hai?</summary>
+                <div class="faq-answer">
+                  <p>Hum ensure karte hain ki venue fully accessible ho. Specific accessibility requirements ke liye please registration ke waqt note karein aur hum accommodate karne ki poori koshish karenge.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kya lunch included hai?</summary>
+                <div class="faq-answer">
+                  <p>Insight aur Elite Pass holders ke liye networking lunch included hai. Learner Pass holders ke liye refreshments aur tea breaks included hain. Exact catering menu venue confirm hone par share hoga.</p>
+                </div>
+              </details>
+            </div>
+
+            <!-- ─ Registration ─ -->
+            <div class="faq-group" data-faq-cat="registration">
+              <h3 class="faq-group-label">
+                <span class="faq-group-icon" aria-hidden="true">📝</span> Registration Process
+              </h3>
+              <details class="faq-item">
+                <summary>Register karne ki process kya hai?</summary>
+                <div class="faq-answer">
+                  <p>Abhi interest form fill karein — Register button click karein, apni basic details submit karein. Jab full registration portal launch hoga, aapko first notification milega aur early bird access milega. Final payment aur seat confirmation portal par hogi.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kya registration ke liye advance payment karna hoga?</summary>
+                <div class="faq-answer">
+                  <p>Abhi jo form available hai woh interest registration hai — payment nahi hai. Official booking aur payment link event ke announcement ke saath share ki jayegi. Early interest registrants ko priority access milega.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kitne seats available hain?</summary>
+                <div class="faq-answer">
+                  <p>Seats deliberately limited rakhi gayi hain taaki quality learning experience ensure ho sake. Exact seat count venue confirmation ke baad announce hoga. Early registration strongly recommended hai.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Confirmation email kab milegi?</summary>
+                <div class="faq-answer">
+                  <p>Interest form submit karne ke baad acknowledgement email milega. Official confirmation, venue details aur event kit instructions final registration complete hone par bheje jayenge.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Kya main apne organization ya company ki taraf se register kar sakta hoon?</summary>
+                <div class="faq-answer">
+                  <p>Haan. Corporate aur institutional registrations ke liye Partner form fill karein. Bulk bookings, co-branding aur sponsored seats ke liye special arrangements available hain.</p>
+                </div>
+              </details>
+            </div>
+
+          </div><!-- /faq-list -->
+
+          <div class="faq-cta-strip">
+            <p>Aur koi sawal hai? Hum se directly baat karein.</p>
+            <button class="button button-outline-dark" type="button" data-open-modal="partner">Contact Us</button>
           </div>
+
+        </div>
+      </section>
+
+      <!-- ── Sponsors & Partners ── -->
+      <section class="section sponsors-section" aria-labelledby="sponsors-title">
+        <div class="container">
+
+          <div class="section-heading" data-reveal>
+            <p class="section-kicker">Our Sponsors &amp; Partners</p>
+            <h2 id="sponsors-title">Backed by India's most trusted names in finance and media.</h2>
+          </div>
+
+          <!-- Title Sponsor -->
+          <div class="sponsor-tier">
+            <p class="sponsor-tier-label">Title Sponsor</p>
+            <div class="sponsor-row sponsor-row--title">
+              <div class="sponsor-slot sponsor-slot--title" aria-label="Title sponsor placeholder">
+                <span class="sponsor-placeholder-label">Title Sponsor Logo</span>
+                <span class="sponsor-placeholder-hint">Coming Soon</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Co-Presenting / Gold -->
+          <div class="sponsor-tier">
+            <p class="sponsor-tier-label">Co-Presenting Partners</p>
+            <div class="sponsor-row sponsor-row--gold">
+              <div class="sponsor-slot sponsor-slot--gold" aria-label="Co-presenting partner 1">
+                <span class="sponsor-placeholder-label">Partner Logo</span>
+              </div>
+              <div class="sponsor-slot sponsor-slot--gold" aria-label="Co-presenting partner 2">
+                <span class="sponsor-placeholder-label">Partner Logo</span>
+              </div>
+              <div class="sponsor-slot sponsor-slot--gold" aria-label="Co-presenting partner 3">
+                <span class="sponsor-placeholder-label">Partner Logo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Silver -->
+          <div class="sponsor-tier">
+            <p class="sponsor-tier-label">Associate Sponsors</p>
+            <div class="sponsor-row sponsor-row--silver">
+              <div class="sponsor-slot sponsor-slot--silver" aria-label="Associate sponsor 1">
+                <span class="sponsor-placeholder-label">Sponsor Logo</span>
+              </div>
+              <div class="sponsor-slot sponsor-slot--silver" aria-label="Associate sponsor 2">
+                <span class="sponsor-placeholder-label">Sponsor Logo</span>
+              </div>
+              <div class="sponsor-slot sponsor-slot--silver" aria-label="Associate sponsor 3">
+                <span class="sponsor-placeholder-label">Sponsor Logo</span>
+              </div>
+              <div class="sponsor-slot sponsor-slot--silver" aria-label="Associate sponsor 4">
+                <span class="sponsor-placeholder-label">Sponsor Logo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Media Partners -->
+          <div class="sponsor-tier">
+            <p class="sponsor-tier-label">Media Partners</p>
+            <div class="sponsor-row sponsor-row--media">
+              <div class="sponsor-slot sponsor-slot--media" aria-label="Media partner 1">
+                <span class="sponsor-placeholder-label">Media Logo</span>
+              </div>
+              <div class="sponsor-slot sponsor-slot--media" aria-label="Media partner 2">
+                <span class="sponsor-placeholder-label">Media Logo</span>
+              </div>
+              <div class="sponsor-slot sponsor-slot--media" aria-label="Media partner 3">
+                <span class="sponsor-placeholder-label">Media Logo</span>
+              </div>
+              <div class="sponsor-slot sponsor-slot--media" aria-label="Media partner 4">
+                <span class="sponsor-placeholder-label">Media Logo</span>
+              </div>
+              <div class="sponsor-slot sponsor-slot--media" aria-label="Media partner 5">
+                <span class="sponsor-placeholder-label">Media Logo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Community Partners -->
+          <div class="sponsor-tier">
+            <p class="sponsor-tier-label">Community &amp; Knowledge Partners</p>
+            <div class="sponsor-row sponsor-row--community">
+              <div class="sponsor-slot sponsor-slot--community" aria-label="Community partner 1">
+                <span class="sponsor-placeholder-label">Partner</span>
+              </div>
+              <div class="sponsor-slot sponsor-slot--community" aria-label="Community partner 2">
+                <span class="sponsor-placeholder-label">Partner</span>
+              </div>
+              <div class="sponsor-slot sponsor-slot--community" aria-label="Community partner 3">
+                <span class="sponsor-placeholder-label">Partner</span>
+              </div>
+              <div class="sponsor-slot sponsor-slot--community" aria-label="Community partner 4">
+                <span class="sponsor-placeholder-label">Partner</span>
+              </div>
+              <div class="sponsor-slot sponsor-slot--community" aria-label="Community partner 5">
+                <span class="sponsor-placeholder-label">Partner</span>
+              </div>
+              <div class="sponsor-slot sponsor-slot--community" aria-label="Community partner 6">
+                <span class="sponsor-placeholder-label">Partner</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sponsor-cta-strip">
+            <div>
+              <strong>Want to be a sponsor or partner?</strong>
+              <span>Join India's leading Hindi-first investor education platform.</span>
+            </div>
+            <button class="button button-primary" type="button" data-open-modal="partner">Partner with Us</button>
+          </div>
+
         </div>
       </section>
 
       <section class="final-cta" aria-labelledby="final-title">
         <div class="container final-inner">
-          <div class="final-copy">
+          <div class="final-copy" data-reveal>
             <p class="section-kicker">Aakhri Baat</p>
             <h2 id="final-title">Nivesh ko samajhna hai? Nivesh Baithak mein judiye.</h2>
             <p>No pressure, no false promises, no complicated finance language. Sirf simple money learning.</p>
@@ -363,32 +920,84 @@
       </section>
     </main>
 
-    <footer class="site-footer">
+    <!-- ── Disclaimer ── -->
+    <section class="disclaimer-section" aria-labelledby="disclaimer-title">
       <div class="container">
-        <p>
-          Nivesh Baithak ek investor education initiative hai. Is event mein
-          personal investment advice, stock recommendations ya assured return
-          claims nahi diye jayenge. Securities market investments market risks
-          ke subject hote hain. Investment decision lene se pehle qualified
-          financial adviser se consult karein.
-        </p>
+
+        <div class="disclaimer-header">
+          <div class="disclaimer-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 2L2 25h24L14 2z" fill="none" stroke="#f2b330" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="14" y1="11" x2="14" y2="18" stroke="#f2b330" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="14" cy="21.5" r="1.2" fill="#f2b330"/>
+            </svg>
+          </div>
+          <h2 id="disclaimer-title">Important Disclaimer</h2>
+        </div>
+
+        <div class="disclaimer-grid">
+
+          <div class="disclaimer-block">
+            <h3>Educational Purpose Only</h3>
+            <p>Nivesh Baithak is organised exclusively for educational and informational purposes. All content, sessions, discussions, presentations, and materials presented at the event are intended solely to promote general financial literacy and investor awareness among retail investors.</p>
+            <p>Nothing communicated at or in connection with this event — including statements by speakers, panel members, moderators, or organisers — should be construed as professional investment advice, financial planning advice, or a recommendation to buy, sell, or hold any specific security, asset class, mutual fund, or financial product.</p>
+          </div>
+
+          <div class="disclaimer-block">
+            <h3>Not an Investment Advisory Service</h3>
+            <p>Times Internet Limited, ET Hindi, Times Internet Languages Live, and all associated organisers, sponsors, and partners are not registered as investment advisers under the Securities and Exchange Board of India (Investment Advisers) Regulations, 2013, in the context of this event.</p>
+            <p>No attendee, viewer, or reader should make any investment decision based solely on information or opinions shared at Nivesh Baithak. All investment decisions should be made after conducting independent due diligence and consulting with a SEBI-registered investment adviser or qualified financial professional.</p>
+          </div>
+
+          <div class="disclaimer-block">
+            <h3>Market Risk Warning</h3>
+            <p>Investments in securities markets are subject to market risks. The value of investments may go up or down and past performance is not indicative of future results. Mutual fund investments, equity investments, and all other financial instruments carry inherent risk, including the possible loss of principal invested.</p>
+            <p>Please read all scheme-related documents carefully before investing. Investors are advised to consult a certified financial adviser to assess the suitability of any investment product relative to their individual financial goals, risk appetite, and investment horizon.</p>
+          </div>
+
+          <div class="disclaimer-block">
+            <h3>No Guaranteed Returns</h3>
+            <p>No statement made at Nivesh Baithak — whether by a speaker, sponsor, exhibitor, or any other participant — constitutes a guarantee or assurance of returns on any investment. Any representation of expected or historical returns is for illustrative or educational purposes only and does not imply future performance.</p>
+            <p>Attendees are strongly cautioned against making investment decisions based on any forward-looking statements, projections, or testimonials shared at the event.</p>
+          </div>
+
+          <div class="disclaimer-block">
+            <h3>Speaker Independence</h3>
+            <p>Views, opinions, and perspectives expressed by guest speakers, panellists, and subject-matter experts at Nivesh Baithak are their own and do not necessarily represent the views of the organisers, Times Internet Limited, or any associated sponsors and partners. Speaker participation does not constitute an endorsement of any financial product, service, or organisation.</p>
+          </div>
+
+          <div class="disclaimer-block">
+            <h3>Regulatory &amp; Legal Compliance</h3>
+            <p>This event is designed to comply with applicable laws and regulations including the Securities and Exchange Board of India (SEBI) guidelines on investor education. Any queries regarding regulatory compliance may be directed to the event organisers. SEBI Investor Helpline: <strong>1800 266 7575</strong> | SEBI website: <strong>www.sebi.gov.in</strong></p>
+            <p>For grievances related to securities market intermediaries, investors may approach SEBI's SCORES portal (scores.gov.in) or the respective stock exchange investor grievance cell.</p>
+          </div>
+
+        </div>
+
+        <div class="disclaimer-footer-row">
+          <p>By attending Nivesh Baithak, participants acknowledge that they have read, understood, and agree to this disclaimer. The organisers reserve the right to modify event content, speakers, schedule, and format without prior notice.</p>
+          <p class="disclaimer-version">Last updated: June 2026 &nbsp;|&nbsp; Organised by Times Internet Limited</p>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container site-footer-inner">
+        <div class="footer-brand">
+          <img src="assets/times-internet-logo-nav.png" alt="Times Internet" width="120" height="36" decoding="async">
+          <span>© 2026 Times Internet Limited. All rights reserved.</span>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#top">Back to Top</a>
+          <a href="#faq">FAQ</a>
+          <button class="footer-link-btn" type="button" data-open-modal="register">Register</button>
+          <button class="footer-link-btn" type="button" data-open-modal="partner">Partner</button>
+        </nav>
       </div>
     </footer>
 
-    <div class="sticky-cta-bar" aria-label="Sticky event actions">
-      <div class="sticky-cta-copy">
-        <strong>Nivesh Baithak</strong>
-        <span>Simple money learning, everyday investors ke liye.</span>
-      </div>
-      <div class="sticky-cta-actions">
-        <button class="button button-primary" type="button" data-open-modal="register">
-          Register
-        </button>
-        <button class="button button-secondary" type="button" data-open-modal="partner">
-          Partner
-        </button>
-      </div>
-    </div>
+
 
     <div class="modal-backdrop" data-modal="register" hidden>
       <section
@@ -399,7 +1008,7 @@
         aria-describedby="modal-description"
       >
         <button class="modal-close" type="button" aria-label="Close registration form" data-close-modal>
-          <span aria-hidden="true">x</span>
+          <span aria-hidden="true">×</span>
         </button>
 
         <div class="modal-copy">
@@ -479,7 +1088,7 @@
         aria-describedby="partner-modal-description"
       >
         <button class="modal-close" type="button" aria-label="Close partner form" data-close-modal>
-          <span aria-hidden="true">x</span>
+          <span aria-hidden="true">×</span>
         </button>
 
         <div class="modal-copy">

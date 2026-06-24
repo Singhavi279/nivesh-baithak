@@ -1,8 +1,159 @@
-const modalBackdrops = [...document.querySelectorAll("[data-modal]")];
-const modalByName = new Map(modalBackdrops.map((backdrop) => [backdrop.dataset.modal, backdrop]));
-const openModalButtons = document.querySelectorAll("[data-open-modal]");
-const closeModalButtons = document.querySelectorAll("[data-close-modal]");
-let activeBackdrop = null;
+/* ── Header scroll state ── */
+(function () {
+  const header = document.getElementById("site-header");
+  if (!header) return;
+  const toggle = () => header.classList.toggle("is-scrolled", window.scrollY > 56);
+  window.addEventListener("scroll", toggle, { passive: true });
+  toggle();
+})();
+
+/* ── Scroll reveal ── */
+(function () {
+  const items = document.querySelectorAll("[data-reveal]");
+  if (!items.length) return;
+
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
+  );
+
+  items.forEach((el) => obs.observe(el));
+})();
+
+/* ── Hero Slider ── */
+(function () {
+  const slides = [...document.querySelectorAll(".hero-slide")];
+  const dots   = [...document.querySelectorAll(".slider-dot")];
+  if (!slides.length) return;
+
+  let current = 0;
+  let timer;
+
+  function goTo(index) {
+    slides[current].classList.remove("is-active");
+    dots[current].classList.remove("is-active");
+    dots[current].setAttribute("aria-selected", "false");
+    current = (index + slides.length) % slides.length;
+    slides[current].classList.add("is-active");
+    dots[current].classList.add("is-active");
+    dots[current].setAttribute("aria-selected", "true");
+  }
+
+  function startAuto() {
+    timer = setInterval(() => goTo(current + 1), 5500);
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      clearInterval(timer);
+      goTo(i);
+      startAuto();
+    });
+  });
+
+  startAuto();
+})();
+
+/* ── Hero Countdown ── */
+(function () {
+  const el = document.getElementById("hero-countdown");
+  if (!el) return;
+  const target = new Date(el.dataset.countdownTarget).getTime();
+
+  const elMonths = document.getElementById("cd-months");
+  const elDays   = document.getElementById("cd-days");
+  const elHours  = document.getElementById("cd-hours");
+  const elMins   = document.getElementById("cd-mins");
+
+  function tick() {
+    const diff = target - Date.now();
+    if (diff <= 0) {
+      [elMonths, elDays, elHours, elMins].forEach((el) => (el.textContent = "00"));
+      return;
+    }
+    const totalDays = Math.floor(diff / 86400000);
+    const months    = Math.floor(totalDays / 30);
+    const days      = totalDays % 30;
+    const hours     = Math.floor((diff % 86400000) / 3600000);
+    const mins      = Math.floor((diff % 3600000) / 60000);
+
+    elMonths.textContent = String(months).padStart(2, "0");
+    elDays.textContent   = String(days).padStart(2, "0");
+    elHours.textContent  = String(hours).padStart(2, "0");
+    elMins.textContent   = String(mins).padStart(2, "0");
+  }
+
+  tick();
+  setInterval(tick, 30000);
+})();
+
+/* ── Early Bird Countdown ── */
+(function () {
+  const ebDays  = document.getElementById("eb-days");
+  const ebHours = document.getElementById("eb-hours");
+  const ebMins  = document.getElementById("eb-mins");
+  if (!ebDays) return;
+
+  const ebEnd = new Date("2026-08-28T23:59:59").getTime();
+
+  function tickEb() {
+    const diff = ebEnd - Date.now();
+    if (diff <= 0) {
+      [ebDays, ebHours, ebMins].forEach((el) => (el.textContent = "00"));
+      return;
+    }
+    ebDays.textContent  = String(Math.floor(diff / 86400000)).padStart(2, "0");
+    ebHours.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+    ebMins.textContent  = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+  }
+
+  tickEb();
+  setInterval(tickEb, 30000);
+})();
+
+/* ── FAQ Category Filter ── */
+(function () {
+  const tabs   = [...document.querySelectorAll(".faq-tab")];
+  const groups = [...document.querySelectorAll(".faq-group")];
+  if (!tabs.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const cat = tab.dataset.faqCat;
+
+      tabs.forEach((t) => {
+        t.classList.remove("is-active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("is-active");
+      tab.setAttribute("aria-selected", "true");
+
+      groups.forEach((group) => {
+        const match = cat === "all" || group.dataset.faqCat === cat;
+        group.classList.toggle("is-hidden", !match);
+      });
+    });
+  });
+})();
+
+/* ── Modals ── */
+const modalBackdrops       = [...document.querySelectorAll("[data-modal]")];
+const modalByName          = new Map(modalBackdrops.map((b) => [b.dataset.modal, b]));
+const openModalButtons     = document.querySelectorAll("[data-open-modal]");
+const closeModalButtons    = document.querySelectorAll("[data-close-modal]");
+let activeBackdrop         = null;
 let activeElementBeforeModal = null;
 
 const focusableSelector = [
@@ -11,60 +162,51 @@ const focusableSelector = [
   "input:not([disabled])",
   "select:not([disabled])",
   "textarea:not([disabled])",
-  "[tabindex]:not([tabindex='-1'])"
+  "[tabindex]:not([tabindex='-1'])",
 ].join(",");
 
 function getFocusableElements(scope) {
-  return [...scope.querySelectorAll(focusableSelector)].filter((element) => {
-    return element.offsetWidth > 0 || element.offsetHeight > 0 || element === document.activeElement;
-  });
+  return [...scope.querySelectorAll(focusableSelector)].filter(
+    (el) => el.offsetWidth > 0 || el.offsetHeight > 0 || el === document.activeElement
+  );
 }
 
 function resetFormState(scope) {
-  scope.querySelectorAll("[data-demo-form]").forEach((form) => form.reset());
-  scope.querySelectorAll("[data-form-error]").forEach((error) => {
-    error.hidden = true;
-    error.textContent = "";
+  scope.querySelectorAll("[data-demo-form]").forEach((f) => f.reset());
+  scope.querySelectorAll("[data-form-error]").forEach((e) => {
+    e.hidden = true;
+    e.textContent = "";
   });
-  scope.querySelectorAll("[data-form-success]").forEach((success) => {
-    success.hidden = true;
-  });
+  scope.querySelectorAll("[data-form-success]").forEach((s) => (s.hidden = true));
 }
 
 function openModal(name) {
-  const nextBackdrop = modalByName.get(name);
+  const next = modalByName.get(name);
+  if (!next) return;
 
-  if (!nextBackdrop) {
-    return;
-  }
-
-  if (activeBackdrop && activeBackdrop !== nextBackdrop) {
+  if (activeBackdrop && activeBackdrop !== next) {
     activeBackdrop.hidden = true;
     resetFormState(activeBackdrop);
   }
 
   activeElementBeforeModal = document.activeElement;
-  activeBackdrop = nextBackdrop;
+  activeBackdrop = next;
   resetFormState(activeBackdrop);
   activeBackdrop.hidden = false;
   document.body.classList.add("modal-open");
 
   const modal = activeBackdrop.querySelector(".modal");
-  const firstFocusable = getFocusableElements(modal)[0] || modal;
-  window.setTimeout(() => firstFocusable.focus(), 0);
+  const first = getFocusableElements(modal)[0] || modal;
+  window.setTimeout(() => first.focus(), 0);
 }
 
 function closeModal() {
-  if (!activeBackdrop) {
-    return;
-  }
-
-  const closingBackdrop = activeBackdrop;
-  closingBackdrop.hidden = true;
-  resetFormState(closingBackdrop);
+  if (!activeBackdrop) return;
+  const closing = activeBackdrop;
+  closing.hidden = true;
+  resetFormState(closing);
   activeBackdrop = null;
   document.body.classList.remove("modal-open");
-
   if (activeElementBeforeModal && typeof activeElementBeforeModal.focus === "function") {
     activeElementBeforeModal.focus();
   }
@@ -76,40 +218,30 @@ function getFieldLabel(field) {
 }
 
 function showFormError(form, message, field) {
-  const error = form.querySelector("[data-form-error]");
+  const error   = form.querySelector("[data-form-error]");
   const success = form.querySelector("[data-form-success]");
-
-  if (success) {
-    success.hidden = true;
-  }
-
+  if (success) success.hidden = true;
   if (error) {
     error.textContent = message;
     error.hidden = false;
   }
-
-  if (field && typeof field.focus === "function") {
-    field.focus();
-  }
+  if (field && typeof field.focus === "function") field.focus();
 }
 
 function handleFormSubmit(event) {
   event.preventDefault();
   const form = event.currentTarget;
-  const requiredFields = [...form.querySelectorAll("[required]")];
-  const invalidField = requiredFields.find((field) => !field.validity.valid);
-  const error = form.querySelector("[data-form-error]");
-  const success = form.querySelector("[data-form-success]");
+  const required = [...form.querySelectorAll("[required]")];
+  const invalid  = required.find((f) => !f.validity.valid);
+  const error    = form.querySelector("[data-form-error]");
+  const success  = form.querySelector("[data-form-success]");
 
-  if (invalidField) {
-    showFormError(form, `${getFieldLabel(invalidField)} is required or has an invalid value.`, invalidField);
+  if (invalid) {
+    showFormError(form, `${getFieldLabel(invalid)} is required or has an invalid value.`, invalid);
     return;
   }
 
-  if (error) {
-    error.hidden = true;
-    error.textContent = "";
-  }
+  if (error) { error.hidden = true; error.textContent = ""; }
 
   if (success) {
     success.hidden = false;
@@ -121,56 +253,33 @@ function handleFormSubmit(event) {
 }
 
 function handleModalKeydown(event) {
-  if (!activeBackdrop || activeBackdrop.hidden) {
-    return;
-  }
+  if (!activeBackdrop || activeBackdrop.hidden) return;
 
   if (event.key === "Escape") {
     closeModal();
     return;
   }
 
-  if (event.key !== "Tab") {
-    return;
-  }
+  if (event.key !== "Tab") return;
 
-  const modal = activeBackdrop.querySelector(".modal");
-  const focusableElements = getFocusableElements(modal);
-  const firstElement = focusableElements[0];
-  const lastElement = focusableElements[focusableElements.length - 1];
+  const modal    = activeBackdrop.querySelector(".modal");
+  const focusable = getFocusableElements(modal);
+  const first    = focusable[0];
+  const last     = focusable[focusable.length - 1];
 
-  if (!firstElement || !lastElement) {
-    event.preventDefault();
-    return;
-  }
+  if (!first || !last) { event.preventDefault(); return; }
 
-  if (event.shiftKey && document.activeElement === firstElement) {
+  if (event.shiftKey && document.activeElement === first) {
     event.preventDefault();
-    lastElement.focus();
-  } else if (!event.shiftKey && document.activeElement === lastElement) {
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
     event.preventDefault();
-    firstElement.focus();
+    first.focus();
   }
 }
 
-openModalButtons.forEach((button) => {
-  button.addEventListener("click", () => openModal(button.dataset.openModal));
-});
-
-closeModalButtons.forEach((button) => {
-  button.addEventListener("click", closeModal);
-});
-
-modalBackdrops.forEach((backdrop) => {
-  backdrop.addEventListener("click", (event) => {
-    if (event.target === backdrop) {
-      closeModal();
-    }
-  });
-});
-
+openModalButtons.forEach((btn)     => btn.addEventListener("click", () => openModal(btn.dataset.openModal)));
+closeModalButtons.forEach((btn)    => btn.addEventListener("click", closeModal));
+modalBackdrops.forEach((backdrop)  => backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(); }));
 document.addEventListener("keydown", handleModalKeydown);
-
-document.querySelectorAll("[data-demo-form]").forEach((form) => {
-  form.addEventListener("submit", handleFormSubmit);
-});
+document.querySelectorAll("[data-demo-form]").forEach((form) => form.addEventListener("submit", handleFormSubmit));
