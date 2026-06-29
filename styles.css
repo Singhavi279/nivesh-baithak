@@ -53,6 +53,13 @@
 
   /* Layout */
   --container: 1140px;
+
+  /* Financial Dawn palette */
+  --deep-horizon-blue: #1A365D;
+  --morning-sky:       #4A90E2;
+  --golden-sunrise:    #F5A623;
+  --coral-dawn:        #FF7E67;
+  --first-light:       #F8FAFC;
 }
 
 /* ── Reset ── */
@@ -944,13 +951,12 @@ h3 {
 
 .speaker-card {
   display: flex;
-  gap: 20px;
-  align-items: flex-start;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   background: #fff;
   box-shadow: var(--shadow-xs);
-  padding: 32px;
+  padding: 28px 28px 24px;
   transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
 }
 
@@ -2442,6 +2448,7 @@ h3 {
   .disclaimer-grid {
     grid-template-columns: repeat(2, minmax(0,1fr));
     gap: 20px;
+    align-items: start;
   }
 
   .modal-copy,
@@ -2481,6 +2488,13 @@ h3 {
 
   .section {
     padding: 100px 0;
+  }
+
+  /* Align the fixed header's content with the centred page container
+     so the brand sits at the container's left edge and the Register
+     CTA at its right edge — no more nav glued to the viewport edge. */
+  .site-header {
+    padding-inline: max(32px, calc((100vw - var(--container)) / 2));
   }
 }
 
@@ -2542,5 +2556,659 @@ h3 {
   .pricing-grid .pricing-card {
     flex: 0 0 85%;
     scroll-snap-align: center;
+  }
+}
+
+/* =========================================================
+   Financial Dawn — Thematic Section Backgrounds
+   ========================================================= */
+
+@keyframes gradientDrift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* .section-intro — dark night-sky to morning gradient; light text */
+.section-intro:not(.hero) {
+  background: linear-gradient(135deg, var(--deep-horizon-blue), #2a4a7f, var(--morning-sky));
+  background-size: 200% 200%;
+  animation: gradientDrift 14s ease infinite;
+  color: var(--first-light);
+}
+.section-intro:not(.hero) .section-kicker {
+  color: var(--golden-sunrise);
+}
+.section-intro:not(.hero) h2,
+.section-intro:not(.hero) p,
+.section-intro:not(.hero) span {
+  color: var(--first-light);
+}
+.section-intro:not(.hero) .text-highlight {
+  color: var(--golden-sunrise);
+}
+
+/* .section-educational — open dawn, light bg, dark text */
+.section-educational {
+  background: linear-gradient(135deg, var(--first-light), #ddeeff, var(--morning-sky));
+  background-size: 200% 200%;
+  animation: gradientDrift 18s ease infinite;
+  color: var(--deep-horizon-blue);
+}
+.section-educational .section-kicker {
+  color: var(--morning-sky);
+}
+.section-educational h2 {
+  color: var(--deep-horizon-blue);
+}
+.section-educational .text-highlight {
+  color: var(--coral-dawn);
+}
+.section-educational article {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(74,144,226,0.15);
+}
+
+/* .section-growth — energetic sunrise multi-color */
+.section-growth {
+  background: linear-gradient(135deg, var(--morning-sky), var(--golden-sunrise), var(--coral-dawn));
+  background-size: 200% 200%;
+  animation: gradientDrift 12s ease infinite;
+  color: var(--first-light);
+}
+.section-growth .section-kicker {
+  color: #fff3e0;
+}
+.section-growth h2 {
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(26,54,93,0.25);
+}
+.section-growth p {
+  color: rgba(255,255,255,0.92);
+}
+.section-growth .text-highlight {
+  color: var(--deep-horizon-blue);
+}
+.section-growth article {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.28);
+}
+.section-growth article h3,
+.section-growth article p {
+  color: #fff;
+}
+
+/* ── CTA & heading vibrancy ── */
+.button-primary {
+  background: var(--coral-dawn);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(255,126,103,0.38);
+}
+.button-primary:hover,
+.button-primary:focus-visible {
+  background: #ff6350;
+  box-shadow: 0 12px 36px rgba(255,126,103,0.52);
+}
+
+.nav-cta-primary {
+  border-color: var(--coral-dawn);
+  background: var(--coral-dawn);
+  color: #fff;
+}
+.nav-cta-primary:hover {
+  background: #ff6350;
+  border-color: #ff6350;
+}
+
+/* ── Missing base classes ── */
+
+/* Hero background video */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+}
+
+.hero-video-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Hindi / Devanagari text */
+.hindi-text {
+  font-family: 'Noto Sans Devanagari', Georgia, serif;
+}
+
+/* Highlighted spans inside headings */
+.text-highlight {
+  color: var(--marigold);
+}
+
+/* Speaker card inner layout */
+.speaker-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.speaker-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.speaker-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 16px 0;
+}
+
+/* Belief band inherits section-growth nicely; ensure kicker stays readable */
+.belief-band.section-growth .section-kicker {
+  color: #fff3e0;
+  opacity: 0.9;
+}
+
+/* Section growth / educational — article cards: use transparent bg so gradient shows,
+   but keep enough contrast for text. Override the base #fff background. */
+.section-growth .learning-grid article,
+.section-growth .audience-grid article,
+.section-growth .speaker-card {
+  background: rgba(255,255,255,0.16);
+  border-color: rgba(255,255,255,0.22);
+  backdrop-filter: blur(6px);
+}
+
+.section-growth .learning-grid article h3,
+.section-growth .learning-grid article p,
+.section-growth .audience-grid article h3,
+.section-growth .audience-grid article p,
+.section-growth .speaker-card .speaker-name,
+.section-growth .speaker-card .speaker-designation,
+.section-growth .speaker-card .speaker-bio {
+  color: #fff;
+}
+
+.section-educational .learning-grid article,
+.section-educational .audience-grid article {
+  background: rgba(255,255,255,0.82);
+  border-color: rgba(74,144,226,0.18);
+  backdrop-filter: blur(4px);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Section-specific overrides — readability corrections
+   Must come after Financial Dawn block to win by cascade.
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Benefits Strip ──────────────────────────────────────────
+   The ::before mask fades to the original dark-indigo bg color.
+   Applying an animated gradient breaks the edge fade — the mask
+   and the gradient cycle out of sync, creating visible hard edges.
+   Restore the standalone dark bg; strip the animation. */
+.benefits-strip.section-intro {
+  background: linear-gradient(100deg, #13265c 0%, #0f2255 50%, #0a3868 100%);
+  animation: none;
+}
+
+/* ── Trust Strip ─────────────────────────────────────────────
+   Small strip — animated gradient is distracting. Tone it down
+   to the original teal-indigo blend. */
+.trust-strip.section-intro {
+  background: linear-gradient(100deg, var(--indigo) 0%, #162558 54%, #0d5856 100%);
+  animation: none;
+}
+
+/* ── Pricing Section ─────────────────────────────────────────
+   Designed for a dark-navy background: card borders, tier-label
+   opacity, tier-amount and benefits list colours all assume near-
+   black behind them. The warm section-growth gradient is far
+   lighter and breaks all those opacity choices.
+   Restore the original dark navy; turn off animation. */
+.pricing-section.section-growth {
+  background:
+    radial-gradient(ellipse at 4% 18%, rgba(242,179,48,0.12) 0%, transparent 38%),
+    radial-gradient(ellipse at 96% 80%, rgba(47,126,189,0.1) 0%, transparent 34%),
+    linear-gradient(175deg, #0e1e4a 0%, #091838 55%, #060f2a 100%);
+  color: #fffdf8;
+  animation: none;
+}
+
+/* ── Disclaimer Section ──────────────────────────────────────
+   Every text element inside disclaimer is hardcoded white /
+   near-white (rgba(255,253,248,0.xx)). The section-educational
+   animated light gradient makes ALL of that invisible.
+   Restore the original dark-slate bg; turn off animation. */
+.disclaimer-section.section-educational {
+  background: linear-gradient(175deg, #0a1525 0%, #06101e 100%);
+  color: rgba(255,253,248,0.78);
+  animation: none;
+}
+
+/* ── Speaker Expertise Tags on section-growth ────────────────
+   Original styling: teal text on teal-tinted bg. On the warm
+   sunrise gradient (orange → coral) that teal becomes muddy and
+   low-contrast. Replace with a white glass treatment. */
+.section-growth .speaker-expertise-tag {
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.28);
+  color: #fff;
+}
+
+/* ── Mobile Swipe Hint on section-growth ─────────────────────
+   Teal hint text on orange/coral gradient = unreadable. */
+.section-growth .mobile-swipe-hint {
+  color: rgba(255,255,255,0.8);
+}
+
+/* ── FAQ cards on section-educational ───────────────────────
+   Boost card opacity slightly so they read cleanly against the
+   animated gradient at all positions of its 18-second cycle. */
+.section-educational .faq-item {
+  background: rgba(255,255,255,0.9);
+  border-color: rgba(74,144,226,0.14);
+}
+
+/* ── FAQ cta strip and group labels on section-educational ── */
+.section-educational .faq-cta-strip {
+  background: rgba(255,255,255,0.88);
+}
+
+.section-educational .faq-group-label {
+  color: var(--deep-horizon-blue);
+  border-bottom-color: rgba(26,54,93,0.14);
+}
+
+/* ── Agenda list borders on section-educational ─────────────
+   Default `var(--line)` = rgba(0,0,0,0.08). On the animated
+   light-blue gradient it nearly disappears. Use a more visible
+   indigo-tinted border. */
+.section-educational .agenda-list {
+  border-top-color: rgba(26,54,93,0.14);
+}
+
+.section-educational .agenda-list li {
+  border-bottom-color: rgba(26,54,93,0.12);
+}
+
+.section-educational .agenda-list time {
+  border-right-color: rgba(26,54,93,0.14);
+}
+
+/* ── Sponsor tier divider lines on section-growth ───────────
+   var(--line-md) = rgba(0,0,0,0.12) — barely visible on warm
+   gradient. Use a white-alpha line instead. */
+.section-growth .sponsor-tier-label::after {
+  background: rgba(255,255,255,0.22);
+}
+
+/* ── Sponsor slot borders on section-growth ─────────────────
+   Dashed dark border is invisible on warm bg. Use white-alpha. */
+.section-growth .sponsor-slot {
+  border-color: rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.14);
+}
+
+.section-growth .sponsor-slot:hover {
+  border-color: rgba(255,255,255,0.55);
+  background: rgba(255,255,255,0.22);
+}
+
+.section-growth .sponsor-placeholder-label {
+  color: rgba(255,255,255,0.6);
+}
+
+.section-growth .sponsor-placeholder-hint {
+  color: rgba(255,255,255,0.4);
+}
+
+/* ── Sponsor cta strip on section-growth ────────────────────
+   Restore legibility: near-white panel with dark text. */
+.section-growth .sponsor-cta-strip {
+  background: rgba(255,255,255,0.88);
+  border-color: rgba(255,255,255,0.3);
+}
+
+.section-growth .sponsor-cta-strip strong {
+  color: var(--indigo);
+}
+
+.section-growth .sponsor-cta-strip span {
+  color: var(--muted);
+}
+
+/* ── Register band on section-growth ────────────────────────
+   The register-inner p was set to var(--muted) originally.
+   section-growth p overrides to white which is fine on warm bg —
+   no fix needed. But the h2 Hindi text needs adequate weight. */
+.register-band .section-kicker::before {
+  background: rgba(255,255,255,0.55);
+}
+
+/* ── Disclaimer h2 colour fix ────────────────────────────────
+   .section-educational h2 (0,1,1) overrides .disclaimer-header h2
+   (0,1,1) because it comes later in the file and both have equal
+   specificity. That makes the heading dark on a dark background.
+   A compound selector wins cleanly. */
+.disclaimer-section h2 {
+  color: var(--marigold);
+}
+
+/* =========================================================
+   Section reorder support · sticky CTA · exit-intent
+   visual rhythm · responsiveness (all breakpoints)
+   ========================================================= */
+
+/* ── Anchor offset for the fixed header ──────────────────────
+   Nav links (#learn #speakers #agenda #pricing #faq #partners)
+   jump to sections; without this the fixed header hides the
+   heading. */
+:where(#learn, #speakers, #agenda, #pricing, #faq, #partners, #top) {
+  scroll-margin-top: 84px;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ── Visual rhythm — break up consecutive same-theme sections ─
+   After the reorder the growth-themed sections sit in pairs
+   (Audience+Speakers, Sponsors+Final). Flip the gradient axis and
+   reorder the stops so each neighbour reads distinctly instead of
+   one long identical wash. */
+.speakers-section.section-growth {
+  background: linear-gradient(315deg, var(--coral-dawn), var(--golden-sunrise), var(--morning-sky));
+  background-size: 200% 200%;
+}
+.final-cta.section-growth {
+  background: linear-gradient(160deg, #ff6f5a, var(--golden-sunrise), var(--morning-sky));
+  background-size: 220% 220%;
+}
+/* Soft seam between stacked sections so edges don't smear together. */
+.section-growth + .section-growth,
+.section-educational + .section-educational {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+}
+
+/* ── Sticky CTA bar — premium, all breakpoints ───────────────
+   Persistent conversion driver. Mobile-first: full-width split
+   buttons. From 560px the event line shows. From 1080px it becomes
+   a centred, detached "floating pill" so it reads as a deliberate
+   premium element, not a browser chrome bar. Hidden until the
+   visitor scrolls past the hero, auto-hides over the footer (JS),
+   and fades out whenever a modal is open. */
+.sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  padding: 11px 14px calc(11px + env(safe-area-inset-bottom, 0px));
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(242,179,48,0.10) 0%, transparent 46%),
+    linear-gradient(180deg, #141f3f 0%, #0d1530 100%);
+  background-color: #0e1733;
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: 0 -10px 40px rgba(6,11,28,0.55);
+  transform: translateY(125%);
+  transition: transform 460ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+  pointer-events: none;
+  opacity: 1;
+}
+/* Gold hairline along the top edge — the premium accent. */
+.sticky-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(242,179,48,0.85) 50%, transparent 100%);
+}
+.sticky-cta.is-visible {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+body.modal-open .sticky-cta {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sticky-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: min(100%, var(--container));
+  margin-inline: auto;
+}
+
+.sticky-cta-text {
+  display: none;
+  min-width: 0;
+  line-height: 1.25;
+}
+.sticky-cta-text strong {
+  display: block;
+  color: #fffdf8;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sticky-cta-text strong span {
+  color: rgba(255,253,248,0.55);
+  font-weight: 600;
+}
+.sticky-cta-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  color: rgba(255,253,248,0.72);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.sticky-cta-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--marigold);
+  box-shadow: 0 0 0 3px rgba(242,179,48,0.2);
+  flex: 0 0 auto;
+}
+.sticky-cta-urgency {
+  display: none;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  background: rgba(242,179,48,0.14);
+  border: 1px solid rgba(242,179,48,0.32);
+  color: var(--marigold);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.sticky-cta-actions {
+  display: flex;
+  gap: 10px;
+  flex: 1 1 auto;
+}
+.sticky-cta-actions .button {
+  flex: 1 1 0;
+  min-height: 48px;
+  padding-inline: 14px;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+/* ── Exit-intent / drop-off modal ────────────────────────────
+   Reuses the existing modal backdrop system; only the inner
+   layout is bespoke. */
+.intent-modal {
+  max-width: 460px;
+  text-align: center;
+}
+.intent-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 34px 26px 28px;
+}
+.intent-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(242,179,48,0.16);
+  border: 1px solid rgba(242,179,48,0.4);
+  color: var(--marigold);
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.intent-modal h2 {
+  margin: 0;
+  color: var(--indigo);
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 4vw, 1.7rem);
+  line-height: 1.2;
+}
+.intent-modal p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.intent-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+.intent-actions .button {
+  width: 100%;
+  min-height: 50px;
+}
+.intent-dismiss {
+  margin-top: 2px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.intent-dismiss:hover {
+  color: var(--ink);
+}
+
+/* ── Responsive: 380px — keep bar buttons tappable on tiny phones */
+@media (max-width: 380px) {
+  .sticky-cta {
+    padding-inline: 10px;
+  }
+  .sticky-cta-actions {
+    gap: 8px;
+  }
+  .sticky-cta-actions .button {
+    font-size: 0.84rem;
+    min-height: 46px;
+    padding-inline: 8px;
+  }
+}
+
+/* ── Responsive: 560px — reveal the event line, buttons shrink-wrap */
+@media (min-width: 560px) {
+  .sticky-cta-text {
+    display: block;
+  }
+  .sticky-cta-actions {
+    flex: 0 0 auto;
+  }
+  .sticky-cta-actions .button {
+    flex: 0 0 auto;
+    padding-inline: 24px;
+  }
+  .intent-actions {
+    flex-direction: row;
+  }
+}
+
+/* ── Responsive: 820px — larger event line, comfortable gutters */
+@media (min-width: 820px) {
+  .sticky-cta {
+    padding-block: 13px;
+  }
+  .sticky-cta-text strong { font-size: 1.08rem; }
+  .sticky-cta-meta { font-size: 0.82rem; }
+  .sticky-cta-urgency { display: inline-block; }
+}
+
+/* ── Responsive: 1080px — detached, centred "floating pill" so the
+   bar reads as a premium element rather than browser chrome. */
+@media (min-width: 1080px) {
+  .sticky-cta {
+    left: 50%;
+    right: auto;
+    bottom: 24px;
+    width: min(100% - 48px, 1080px);
+    padding: 14px 16px 14px 28px;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: var(--r-xl);
+    box-shadow:
+      0 20px 50px rgba(6,11,28,0.55),
+      0 2px 0 rgba(255,255,255,0.04) inset;
+    transform: translate(-50%, 175%);
+  }
+  .sticky-cta::before {
+    left: 28px;
+    right: 28px;
+    top: -1px;
+  }
+  .sticky-cta.is-visible {
+    transform: translate(-50%, 0);
+  }
+  .sticky-cta-inner {
+    width: 100%;
+  }
+  .sticky-cta-actions .button {
+    min-height: 50px;
+    padding-inline: 28px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Reduced-motion: no slide, just fade. */
+@media (prefers-reduced-motion: reduce) {
+  .sticky-cta {
+    transition: opacity 200ms ease;
+    transform: none;
+  }
+  .sticky-cta:not(.is-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sticky-cta.is-visible {
+    transform: none;
+  }
+  @media (min-width: 1080px) {
+    .sticky-cta,
+    .sticky-cta.is-visible {
+      transform: translateX(-50%);
+    }
   }
 }

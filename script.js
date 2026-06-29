@@ -32,39 +32,8 @@
   items.forEach((el) => obs.observe(el));
 })();
 
-/* ── Hero Slider ── */
-(function () {
-  const slides = [...document.querySelectorAll(".hero-slide")];
-  const dots   = [...document.querySelectorAll(".slider-dot")];
-  if (!slides.length) return;
 
-  let current = 0;
-  let timer;
 
-  function goTo(index) {
-    slides[current].classList.remove("is-active");
-    dots[current].classList.remove("is-active");
-    dots[current].setAttribute("aria-selected", "false");
-    current = (index + slides.length) % slides.length;
-    slides[current].classList.add("is-active");
-    dots[current].classList.add("is-active");
-    dots[current].setAttribute("aria-selected", "true");
-  }
-
-  function startAuto() {
-    timer = setInterval(() => goTo(current + 1), 5500);
-  }
-
-  dots.forEach((dot, i) => {
-    dot.addEventListener("click", () => {
-      clearInterval(timer);
-      goTo(i);
-      startAuto();
-    });
-  });
-
-  startAuto();
-})();
 
 /* ── Hero Countdown ── */
 (function () {
@@ -283,3 +252,65 @@ closeModalButtons.forEach((btn)    => btn.addEventListener("click", closeModal))
 modalBackdrops.forEach((backdrop)  => backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(); }));
 document.addEventListener("keydown", handleModalKeydown);
 document.querySelectorAll("[data-demo-form]").forEach((form) => form.addEventListener("submit", handleFormSubmit));
+
+/* ── Sticky CTA bar ── */
+(function () {
+  const bar = document.getElementById("sticky-cta");
+  if (!bar) return;
+
+  const hero = document.querySelector(".hero");
+  const footer = document.querySelector(".site-footer");
+
+  // Hide the bar once the footer/disclaimer comes into view so it never
+  // covers the closing CTAs; show it through the scrollable middle.
+  let footerVisible = false;
+  if ("IntersectionObserver" in window && footer) {
+    new IntersectionObserver(
+      (entries) => { footerVisible = entries[0].isIntersecting; update(); },
+      { rootMargin: "0px 0px 0px 0px" }
+    ).observe(footer);
+  }
+
+  function update() {
+    const past = window.scrollY > (hero ? hero.offsetHeight * 0.7 : 600);
+    bar.classList.toggle("is-visible", past && !footerVisible);
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update, { passive: true });
+  update();
+})();
+
+/* ── Exit-intent / drop-off prompt ── */
+(function () {
+  if (!modalByName.has("intent")) return;
+
+  const SEEN_KEY = "nb-intent-seen";
+  let armed = false;
+
+  function alreadySeen() {
+    try { return sessionStorage.getItem(SEEN_KEY) === "1"; }
+    catch (e) { return false; }
+  }
+  function markSeen() {
+    try { sessionStorage.setItem(SEEN_KEY, "1"); } catch (e) {}
+  }
+
+  function trigger() {
+    if (!armed || alreadySeen() || activeBackdrop) return;
+    markSeen();
+    openModal("intent");
+  }
+
+  // Arm only after the visitor has engaged a little, so it never fires
+  // on an immediate accidental cursor flick.
+  window.setTimeout(() => { armed = true; }, 6000);
+
+  // Desktop: cursor leaving through the top of the viewport.
+  document.addEventListener("mouseout", (e) => {
+    if (e.clientY <= 0 && !e.relatedTarget) trigger();
+  });
+
+  // Mobile / fallback: fire after sustained dwell with no conversion.
+  window.setTimeout(() => { armed = true; trigger(); }, 50000);
+})();
