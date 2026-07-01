@@ -32,3 +32,4 @@ assets/times-internet-logo.png
 # Agent config
 .agents/
 .gemini/
+.claude/

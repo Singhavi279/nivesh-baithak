@@ -13,7 +13,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap"
     rel="stylesheet">
-  <link rel="preload" href="assets/video-thumbnail.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/hero-bg-bharat-mandapam.png" as="image">
   <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -41,14 +41,22 @@
   <main id="top">
     <section class="hero section-intro" aria-labelledby="hero-title">
 
-      <!-- Hero background video -->
+      <!-- Hero background carousel -->
       <div class="hero-bg" aria-hidden="true">
-        <video autoplay muted loop playsinline poster="assets/video-thumbnail.webp" class="hero-video-el">
-          <source src="https://stgwebstatic.bmitpo.com/banner/9748adf7ee2d751966e64c783189b81c.mp4" type="video/mp4">
-        </video>
+        <div class="hero-carousel" id="hero-carousel">
+          <div class="hero-carousel-slide is-active" style="background-image:url('assets/hero-bg-bharat-mandapam.png')"></div>
+          <div class="hero-carousel-slide" style="background-image:url('assets/hero-bg-bull-emblem.png')"></div>
+          <div class="hero-carousel-slide" style="background-image:url('assets/hero-bg-bse.png')"></div>
+        </div>
       </div>
 
       <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="hero-slider-dots" role="tablist" aria-label="Background image">
+        <button class="slider-dot is-active" type="button" role="tab" aria-selected="true" aria-label="Bharat Mandapam" data-slide="0"></button>
+        <button class="slider-dot" type="button" role="tab" aria-selected="false" aria-label="Bull emblem" data-slide="1"></button>
+        <button class="slider-dot" type="button" role="tab" aria-selected="false" aria-label="Bombay Stock Exchange" data-slide="2"></button>
+      </div>
 
       <!-- Scroll hint -->
       <div class="hero-scroll-hint" aria-hidden="true">
@@ -96,10 +104,10 @@
           </span>
         </div>
         <h1 id="hero-title">निवेश बैठक</h1>
-        <p class="hero-tagline hindi-text">पैसे को समझना, <span class="text-highlight">हर किसी का हक़ है।</span></p>
+        <p class="hero-tagline hindi-text">सही जानकारी बेहतर निवेश की तरफ <span class="text-highlight">पहला कदम</span></p>
         <p class="hero-copy">
-          A Hindi-first investor education event where market, risk, SIP,
-          mutual funds and investing basics are explained in simple language.
+          Join India's Hindi-first investment summit. Stocks, mutual funds,
+          bonds, and more -- explained the way people actually think about money.
         </p>
 
         <div class="hero-actions" aria-label="Event actions">
@@ -198,14 +206,19 @@
         </div>
         <div class="text-stack" data-reveal data-delay="2">
           <p>
-            Market kabhi upar jaata hai, kabhi neeche. Kabhi news darati hai,
-            kabhi social media FOMO create karta hai, aur kabhi WhatsApp par
-            "sure shot" tips aati hain.
+            मार्केट की हर गिरावट खतरा नहीं होती और हर तेजी मौका नहीं होती.
           </p>
           <p>
-            Nivesh Baithak isi confusion ka responsible jawab dhoondhne ki
-            ek koshish hai: risk samajhna, goals samajhna, aur kisi bhi
-            investment decision se pehle sahi sawaal poochhna.
+            Smart investors don't chase the market. They understand it. Join
+            India's biggest Hindi-first investment event. Masterclasses. Live
+            Discussions. Real Insights.
+          </p>
+          <p>
+            निवेश बैठक में सीखिए कि जोखिम को कैसे समझें, उतार-चढ़ाव में कैसे
+            सोचें और लंबे समय के लिए सही रणनीति कैसे बनाएं.
+          </p>
+          <p>
+            Register Now. Limited Seats.
           </p>
         </div>
       </div>
@@ -215,12 +228,12 @@
       <div class="container belief-inner" data-reveal>
         <p class="section-kicker">The Big Belief</p>
         <h2 id="belief-title">
-          Smart money decisions should not depend on your English, your
-          degree, or your salary.
+          Financial confidence should never depend on your background, your
+          language or your income.
         </h2>
         <p>
-          No heavy jargon. No pressure. No false promises. Sirf clear, useful
-          aur responsible investor education.
+          No jargon. No hype. No false promises. Just clear, practical and
+          responsible investor education.
         </p>
       </div>
     </section>
@@ -242,8 +255,8 @@
               <circle cx="26" cy="30" r="4" fill="var(--marigold)"/>
               <circle cx="36" cy="38" r="4" fill="var(--marigold)"/>
             </svg>
-            <h3>Market volatility</h3>
-            <p>Market girta hai toh panic kyun hota hai, aur usse kaise handle karein.</p>
+            <h3>Market Volatility</h3>
+            <p>मार्केट गिरने पर और बाजार में उतार-चढ़ाव के दौरान सही फैसले कैसे लें?</p>
           </article>
           <article data-reveal data-delay="2">
             <svg class="learning-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -253,8 +266,8 @@
               <path d="M18 30H46" stroke="var(--teal)" stroke-width="2"/>
               <circle cx="32" cy="39" r="5" fill="var(--marigold)"/>
             </svg>
-            <h3>SIP and discipline</h3>
-            <p>SIP continue, pause ya rethink karne se pehle kya samajhna chahiye.</p>
+            <h3>SIP and Discipline</h3>
+            <p>SIP को जारी रखें, रोकें या दोबारा शुरू करें? फैसला लेने से पहले किन बातों को समझना ज़रूरी है?</p>
           </article>
           <article data-reveal data-delay="3">
             <svg class="learning-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -265,7 +278,7 @@
               <circle cx="44" cy="24" r="5" fill="var(--teal)"/>
             </svg>
             <h3>Understanding the Risk-Reward Ratio</h3>
-            <p>Risk sirf loss nahi hota. Return ke saath risk ko balance karna seekhein.</p>
+            <p>रिस्क कब और कैसे लें? बेहतर रिटर्न के लिए जोखिम और अवसर के बीच सही संतुलन कैसे बनाएं?</p>
           </article>
           <article data-reveal data-delay="4">
             <svg class="learning-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -274,8 +287,8 @@
               <path d="M32 16C40.8366 16 48 23.1634 48 32H32V16Z" fill="var(--marigold)"/>
               <path d="M32 32L21 43" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/>
             </svg>
-            <h3>Funds, ETFs and stocks</h3>
-            <p>Mutual funds, ETFs, stocks and asset allocation ke practical basics.</p>
+            <h3>Funds, ETFs and Stocks</h3>
+            <p>म्यूचुअल फंड, ETF, स्टॉक्स और एसेट एलोकेशन की बुनियादी समझ आसान भाषा में</p>
           </article>
           <article data-reveal data-delay="5">
             <svg class="learning-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -285,7 +298,7 @@
               <path d="M18 20L46 36" stroke="var(--rose)" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
             </svg>
             <h3>How to Manage Profit and Loss</h3>
-            <p>Profit mein greedy aur loss mein panic — yeh cycle kaise todein.</p>
+            <p>मुनाफ़े में लालच और नुकसान में घबराहट से कैसे बचें और संतुलित निवेशक की तरह सोचें</p>
           </article>
           <article data-reveal data-delay="6">
             <svg class="learning-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -293,8 +306,8 @@
               <path d="M32 16L48 22V34C48 42.5 39.5 47 32 49C24.5 47 16 42.5 16 34V22L32 16Z" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/>
               <path d="M26 32L30 36L38 28" stroke="var(--marigold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <h3>Fraud and fake tips</h3>
-            <p>Fake tips, frauds and unverified advice se kaise bachein.</p>
+            <h3>Fraud and Fake Tips</h3>
+            <p>फर्जी निवेश सलाह, ऑनलाइन फ्रॉड और गलत टिप्स की पहचान कैसे करें और उनसे सुरक्षित कैसे रहें?</p>
           </article>
         </div>
       </div>
@@ -316,8 +329,8 @@
               <path d="M26 24V20C26 17.8 27.8 16 30 16H34C36.2 16 38 17.8 38 20V24" stroke="var(--teal)" stroke-width="3"/>
               <circle cx="32" cy="35" r="4" fill="var(--marigold)"/>
             </svg>
-            <h3>Salaried professionals</h3>
-            <p>Salary se SIP, insurance, tax-saving aur future planning kar rahe hain.</p>
+            <h3>Salaried Professionals</h3>
+            <p>हर महीने की तनख्वाह से थोड़ा बचाकर बड़ा भविष्य बनाना चाहते हैं</p>
           </article>
           <article>
             <svg class="audience-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -326,8 +339,8 @@
               <path d="M32 36V18M24 26L32 18L40 26" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M26 32C28 30 36 30 38 32" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/>
             </svg>
-            <h3>First-time investors</h3>
-            <p>Investing start karna chahte hain, par finance language confusing lagti hai.</p>
+            <h3>First-time Investors</h3>
+            <p>निवेश करना चाहते हैं, लेकिन शुरुआत कहाँ से करें, यही समझ नहीं आ रहा</p>
           </article>
           <article>
             <svg class="audience-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -336,8 +349,8 @@
               <path d="M18 46C18 38 24 36 32 36C40 36 46 38 46 46" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/>
               <path d="M32 36V48M27 43H37" stroke="var(--marigold)" stroke-width="3" stroke-linecap="round"/>
             </svg>
-            <h3>Women investors</h3>
-            <p>Apne money decisions mein confidence aur clarity chahti hain.</p>
+            <h3>Women Investors</h3>
+            <p>जो अपने पैसों के फैसले पूरे भरोसे और अपनी समझ से लेना चाहती हैं</p>
           </article>
           <article>
             <svg class="audience-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -346,8 +359,8 @@
               <path d="M18 24V38L32 46L46 38V24" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round"/>
               <circle cx="32" cy="32" r="5" fill="var(--marigold)"/>
             </svg>
-            <h3>Young earners</h3>
-            <p>Pehli job, first salary aur first investment ke phase mein hain.</p>
+            <h3>Young Earners</h3>
+            <p>पहली नौकरी, पहली कमाई... अब सही निवेश की भी सही शुरुआत</p>
           </article>
           <article>
             <svg class="audience-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -357,8 +370,8 @@
               <path d="M22 28C22 22 42 22 42 28" stroke="var(--teal)" stroke-width="2"/>
               <circle cx="32" cy="37" r="4" fill="var(--marigold)"/>
             </svg>
-            <h3>Business owners</h3>
-            <p>Income aur savings ko better plan karna chahte hain.</p>
+            <h3>Business Owners</h3>
+            <p>जो मेहनत की कमाई को सिर्फ बचाना नहीं, बढ़ाना भी चाहते हैं</p>
           </article>
           <article>
             <svg class="audience-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -367,8 +380,8 @@
               <path d="M35 35L48 48" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/>
               <path d="M24 28H32" stroke="var(--marigold)" stroke-width="3" stroke-linecap="round"/>
             </svg>
-            <h3>Existing investors</h3>
-            <p>Market ups and downs mein panic, FOMO aur random tips se bachna chahte hain.</p>
+            <h3>Existing Investors</h3>
+            <p>जो हर गिरावट में घबराना और हर तेजी में बहकना छोड़ना चाहते हैं</p>
           </article>
         </div>
       </div>

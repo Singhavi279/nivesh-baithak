@@ -35,6 +35,44 @@
 
 
 
+/* ── Hero background carousel ── */
+(function () {
+  const carousel = document.getElementById("hero-carousel");
+  if (!carousel) return;
+  const slides = carousel.querySelectorAll(".hero-carousel-slide");
+  const dots = document.querySelectorAll(".hero-slider-dots .slider-dot");
+  if (slides.length < 2) return;
+
+  let index = 0;
+  let timer = null;
+
+  function goTo(next) {
+    slides[index].classList.remove("is-active");
+    dots[index]?.setAttribute("aria-selected", "false");
+    dots[index]?.classList.remove("is-active");
+
+    index = (next + slides.length) % slides.length;
+
+    slides[index].classList.add("is-active");
+    dots[index]?.setAttribute("aria-selected", "true");
+    dots[index]?.classList.add("is-active");
+  }
+
+  function startAutoplay() {
+    clearInterval(timer);
+    timer = setInterval(() => goTo(index + 1), 5000);
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      goTo(i);
+      startAutoplay();
+    });
+  });
+
+  startAutoplay();
+})();
+
 /* ── Hero Countdown ── */
 (function () {
   const el = document.getElementById("hero-countdown");
