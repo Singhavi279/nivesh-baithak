@@ -1,0 +1,624 @@
+/* =========================================================
+   Nivesh Baithak — Awards Page Styles
+   Extends the base design system in styles.css
+   ========================================================= */
+
+
+/* ── Awards Hero — Grand, dramatic, award-ceremony feel ── */
+.awards-hero {
+  min-height: 740px;
+  position: relative;
+}
+
+.awards-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('assets/hero-bg-bharat-mandapam.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.2;
+  filter: contrast(1.1) brightness(0.8) grayscale(0.2);
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+}
+
+
+/* Hero overlay — deeper, more cinematic */
+.awards-hero .hero-overlay {
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(242,179,48,0.18) 0%, transparent 50%),
+    radial-gradient(ellipse at 65% 75%, rgba(194,58,91,0.1) 0%, transparent 40%),
+    linear-gradient(108deg, rgba(4,10,26,0.92) 0%, rgba(10,21,37,0.7) 40%, rgba(10,21,37,0.3) 100%),
+    linear-gradient(180deg, rgba(4,10,26,0.15) 0%, rgba(4,10,26,0.65) 100%);
+}
+
+.awards-hero .hero-inner {
+  min-height: 740px;
+  padding-top: 140px;
+  padding-bottom: 90px;
+}
+
+
+/* Hero title — bigger, with gold accent underline */
+.awards-hero h1 {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  color: #fffdf8;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  margin-bottom: 12px;
+}
+
+.awards-hero .hero-tagline {
+  font-size: clamp(1.25rem, 2.8vw, 1.7rem);
+  color: rgba(255,243,211,0.95);
+  margin-bottom: 8px;
+}
+
+/* Golden accent line under tagline */
+.awards-hero .hero-tagline::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  margin-top: 16px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--marigold), rgba(242,179,48,0.2));
+}
+
+.awards-hero .hero-copy {
+  font-size: 1.05rem;
+  color: rgba(255,253,248,0.82);
+  max-width: 640px;
+  margin-bottom: 32px;
+}
+
+/* Override hero class from intro — kill animated gradient, use our custom bg */
+.awards-hero.section-intro {
+  background: none;
+  animation: none;
+}
+
+/* Make the kicker pop golden */
+.awards-hero .section-kicker {
+  color: var(--marigold) !important;
+}
+
+.awards-hero .section-kicker::before {
+  background: var(--marigold);
+}
+
+/* ── Awards Overview ── */
+.awards-overview-content {
+  max-width: 860px;
+}
+
+.awards-overview-text p {
+  color: var(--deep-horizon-blue);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.awards-overview-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Why Nominate — DARK BACKGROUND for perfect readability ── */
+.awards-why.section-growth {
+  background:
+    radial-gradient(ellipse at 8% 20%, rgba(242,179,48,0.14) 0%, transparent 40%),
+    radial-gradient(ellipse at 92% 80%, rgba(47,126,189,0.1) 0%, transparent 36%),
+    linear-gradient(170deg, #0e1e4a 0%, #091838 50%, #060f2a 100%);
+  color: #fffdf8;
+  animation: none;
+}
+
+.awards-why.section-growth h2 {
+  text-shadow: none;
+}
+
+.awards-why.section-growth .section-kicker {
+  color: var(--marigold);
+}
+
+.awards-why.section-growth .text-highlight {
+  color: var(--marigold);
+}
+
+.why-nominate-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.why-card {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 28px;
+  border: 1px solid rgba(255,253,248,0.1);
+  border-radius: var(--r-lg);
+  background: rgba(255,253,248,0.05);
+  backdrop-filter: blur(10px);
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms;
+}
+
+.why-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  border-color: rgba(242,179,48,0.45);
+}
+
+.why-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--marigold), rgba(242,179,48,0.3));
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+
+.why-card:nth-child(2)::before {
+  background: linear-gradient(90deg, var(--coral-dawn), rgba(255,126,103,0.3));
+}
+
+.why-card:nth-child(3)::before {
+  background: linear-gradient(90deg, var(--morning-sky), rgba(74,144,226,0.3));
+}
+
+.why-card:nth-child(4)::before {
+  background: linear-gradient(90deg, #6ee7b7, rgba(110,231,183,0.3));
+}
+
+.why-card-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
+}
+
+.why-card-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.why-card h3 {
+  margin-bottom: 12px;
+  color: #fffdf8;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.why-card p {
+  margin: 0;
+  color: rgba(255,253,248,0.72);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* ── Who Should Nominate ── */
+.who-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.who-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 1px solid rgba(74,144,226,0.15);
+  border-radius: var(--r-lg);
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(4px);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--deep-horizon-blue);
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out), border-color 180ms;
+}
+
+.who-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(242,179,48,0.35);
+}
+
+.who-chip-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+/* ── Award Categories V2 (Sidebar + Expandable Cards) ── */
+.awards-categories-v2 {
+  background: #fbfbfc;
+  color: #1a202c;
+  padding: 80px 0;
+}
+
+.cat-v2-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.cat-v2-badge {
+  display: inline-block;
+  background: #ffe3eb;
+  color: #e53e73;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 6px 16px;
+  border-radius: var(--r-pill);
+  margin-bottom: 16px;
+}
+
+.cat-v2-header h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: var(--indigo);
+  margin-bottom: 12px;
+}
+
+.cat-v2-header .text-highlight {
+  color: #e53e73;
+}
+
+.cat-v2-subtitle {
+  color: #4a5568;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.cat-v2-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Sidebar */
+.cat-v2-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cat-v2-sidebar-tab {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.05);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: all 200ms;
+}
+
+.cat-v2-sidebar-tab:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(139,92,246,0.3);
+}
+
+.cat-v2-sidebar-tab.is-active {
+  background: #9046f4;
+  color: #fff;
+  border-color: #9046f4;
+  box-shadow: 0 10px 24px rgba(144,70,244,0.3);
+}
+
+.cat-v2-tab-icon {
+  font-size: 1.5rem;
+}
+
+.cat-v2-sidebar-tab div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cat-v2-sidebar-tab strong {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--indigo);
+  transition: color 200ms;
+}
+
+.cat-v2-sidebar-tab.is-active strong {
+  color: #fff;
+}
+
+.cat-v2-sidebar-tab small {
+  font-size: 0.75rem;
+  color: #718096;
+  font-weight: 600;
+  transition: color 200ms;
+}
+
+.cat-v2-sidebar-tab.is-active small {
+  color: rgba(255,255,255,0.85);
+}
+
+/* Content Panel */
+.cat-v2-content {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: var(--r-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cat-v2-panel {
+  display: none;
+  animation: fadeSlideUp 0.3s var(--ease-out) both;
+}
+
+.cat-v2-panel.is-active {
+  display: block;
+}
+
+.cat-v2-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.cat-v2-panel-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  background: #9046f4;
+  border-radius: var(--r-lg);
+  font-size: 1.6rem;
+  box-shadow: 0 6px 16px rgba(144,70,244,0.25);
+}
+
+.cat-v2-panel-header h3 {
+  font-size: 1.4rem;
+  color: var(--indigo);
+  margin: 0 0 4px;
+}
+
+.cat-v2-panel-header p {
+  color: #4a5568;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Accordion Cards */
+.cat-v2-card {
+  margin-bottom: 12px;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: var(--r-lg);
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  transition: box-shadow 200ms;
+}
+
+.cat-v2-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.cat-v2-card[open] {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(144,70,244,0.3);
+}
+
+.cat-v2-card summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--indigo);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.cat-v2-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.cat-v2-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #a78bfa;
+  color: #8b5cf6;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.cat-v2-check--gold {
+  border-color: #fbd38d;
+  color: #d69e2e;
+  font-size: 0.95rem;
+}
+
+.cat-v2-card-body {
+  padding: 0 24px 24px;
+}
+
+.cat-v2-block {
+  background: #f9f5ff;
+  border-radius: var(--r);
+  padding: 16px 20px;
+  margin-top: 12px;
+}
+
+.cat-v2-block-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a78bfa;
+  margin-bottom: 8px;
+}
+
+.cat-v2-block p {
+  color: #2d3748;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.cat-v2-card--special .cat-v2-block {
+  background: #fffff0;
+}
+.cat-v2-card--special .cat-v2-block-label {
+  color: #d69e2e;
+}
+
+/* ── Judging Process ── */
+.process-steps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.process-step {
+  display: flex;
+  gap: 20px;
+  padding: 32px 28px;
+  border: 1px solid rgba(74,144,226,0.18);
+  border-radius: var(--r-xl);
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(4px);
+  box-shadow: var(--shadow-xs);
+  width: 100%;
+  transition: transform 200ms var(--ease-out), box-shadow 200ms;
+}
+
+.process-step:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.process-step-number {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--morning-sky), var(--deep-horizon-blue));
+  color: #fff;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 900;
+  box-shadow: 0 8px 28px rgba(74,144,226,0.3);
+}
+
+.process-step-content h3 {
+  margin-bottom: 8px;
+  color: var(--deep-horizon-blue);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.process-step-content p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.process-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+/* ── Responsive: 560px ── */
+@media (min-width: 560px) {
+  .why-nominate-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .who-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cat-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── Responsive: 820px ── */
+@media (min-width: 820px) {
+  .awards-hero,
+  .awards-hero .hero-inner {
+    min-height: 740px;
+  }
+
+  .process-steps {
+    max-width: 760px;
+  }
+
+  .process-step {
+    padding: 36px 32px;
+  }
+
+  .cat-v2-layout {
+    grid-template-columns: 320px 1fr;
+    gap: 40px;
+  }
+}
+
+/* ── Responsive: 1080px ── */
+@media (min-width: 1080px) {
+  .why-nominate-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ── Mobile swipe for who-grid ── */
+@media (max-width: 819px) {
+  .who-grid {
+    display: flex !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 16px;
+    gap: 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .who-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .who-chip {
+    flex: 0 0 80%;
+    scroll-snap-align: center;
+  }
+}
+
+/* ── Process section override — ensure cards pop ── */
+.awards-process .process-step {
+  background: rgba(255,255,255,0.88);
+  border-color: rgba(74,144,226,0.14);
+}
+
+/* ── Awards FAQ specific ── */
+.awards-process + .register-band {
+  border-top: none;
+}
