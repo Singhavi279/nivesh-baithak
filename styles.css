@@ -1,5 +1,5 @@
 /* =========================================================
-   Nivesh Baithak — Design System v2
+   Nivesh Baithak - Design System v2
    ========================================================= */
 
 /* ── Tokens ── */
@@ -299,6 +299,11 @@ h3 {
 }
 
 .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-sizing: border-box;
   border: 1.5px solid rgba(255,253,248,0.5);
   border-radius: var(--r-pill);
   background: rgba(255,253,248,0.1);
@@ -2492,7 +2497,7 @@ h3 {
 
   /* Align the fixed header's content with the centred page container
      so the brand sits at the container's left edge and the Register
-     CTA at its right edge — no more nav glued to the viewport edge. */
+     CTA at its right edge - no more nav glued to the viewport edge. */
   .site-header {
     padding-inline: max(32px, calc((100vw - var(--container)) / 2));
   }
@@ -2560,7 +2565,7 @@ h3 {
 }
 
 /* =========================================================
-   Financial Dawn — Thematic Section Backgrounds
+   Financial Dawn - Thematic Section Backgrounds
    ========================================================= */
 
 @keyframes gradientDrift {
@@ -2569,7 +2574,7 @@ h3 {
   100% { background-position: 0% 50%; }
 }
 
-/* .section-intro — dark night-sky to morning gradient; light text */
+/* .section-intro - dark night-sky to morning gradient; light text */
 .section-intro:not(.hero) {
   background: linear-gradient(135deg, var(--deep-horizon-blue), #2a4a7f, var(--morning-sky));
   background-size: 200% 200%;
@@ -2588,7 +2593,7 @@ h3 {
   color: var(--golden-sunrise);
 }
 
-/* .section-educational — open dawn, light bg, dark text */
+/* .section-educational - open dawn, light bg, dark text */
 .section-educational {
   background: linear-gradient(135deg, var(--first-light), #ddeeff, var(--morning-sky));
   background-size: 200% 200%;
@@ -2610,7 +2615,7 @@ h3 {
   border: 1px solid rgba(74,144,226,0.15);
 }
 
-/* .section-growth — energetic sunrise multi-color */
+/* .section-growth - energetic sunrise multi-color */
 .section-growth {
   background: linear-gradient(135deg, var(--morning-sky), var(--golden-sunrise), var(--coral-dawn));
   background-size: 200% 200%;
@@ -2734,7 +2739,7 @@ h3 {
   opacity: 0.9;
 }
 
-/* Section growth / educational — article cards: use transparent bg so gradient shows,
+/* Section growth / educational - article cards: use transparent bg so gradient shows,
    but keep enough contrast for text. Override the base #fff background. */
 .section-growth .learning-grid article,
 .section-growth .audience-grid article,
@@ -2762,13 +2767,13 @@ h3 {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Section-specific overrides — readability corrections
+   Section-specific overrides - readability corrections
    Must come after Financial Dawn block to win by cascade.
    ───────────────────────────────────────────────────────────── */
 
 /* ── Benefits Strip ──────────────────────────────────────────
    The ::before mask fades to the original dark-indigo bg color.
-   Applying an animated gradient breaks the edge fade — the mask
+   Applying an animated gradient breaks the edge fade - the mask
    and the gradient cycle out of sync, creating visible hard edges.
    Restore the standalone dark bg; strip the animation. */
 .benefits-strip.section-intro {
@@ -2777,7 +2782,7 @@ h3 {
 }
 
 /* ── Trust Strip ─────────────────────────────────────────────
-   Small strip — animated gradient is distracting. Tone it down
+   Small strip - animated gradient is distracting. Tone it down
    to the original teal-indigo blend. */
 .trust-strip.section-intro {
   background: linear-gradient(100deg, var(--indigo) 0%, #162558 54%, #0d5856 100%);
@@ -2861,7 +2866,7 @@ h3 {
 }
 
 /* ── Sponsor tier divider lines on section-growth ───────────
-   var(--line-md) = rgba(0,0,0,0.12) — barely visible on warm
+   var(--line-md) = rgba(0,0,0,0.12) - barely visible on warm
    gradient. Use a white-alpha line instead. */
 .section-growth .sponsor-tier-label::after {
   background: rgba(255,255,255,0.22);
@@ -2904,7 +2909,7 @@ h3 {
 
 /* ── Register band on section-growth ────────────────────────
    The register-inner p was set to var(--muted) originally.
-   section-growth p overrides to white which is fine on warm bg —
+   section-growth p overrides to white which is fine on warm bg -
    no fix needed. But the h2 Hindi text needs adequate weight. */
 .register-band .section-kicker::before {
   background: rgba(255,255,255,0.55);
@@ -2938,7 +2943,7 @@ html {
   html { scroll-behavior: auto; }
 }
 
-/* ── Visual rhythm — break up consecutive same-theme sections ─
+/* ── Visual rhythm - break up consecutive same-theme sections ─
    After the reorder the growth-themed sections sit in pairs
    (Audience+Speakers, Sponsors+Final). Flip the gradient axis and
    reorder the stops so each neighbour reads distinctly instead of
@@ -2957,7 +2962,7 @@ html {
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
 }
 
-/* ── Sticky CTA bar — premium, all breakpoints ───────────────
+/* ── Sticky CTA bar - premium, all breakpoints ───────────────
    Persistent conversion driver. Mobile-first: full-width split
    buttons. From 560px the event line shows. From 1080px it becomes
    a centred, detached "floating pill" so it reads as a deliberate
@@ -2983,7 +2988,7 @@ html {
   pointer-events: none;
   opacity: 1;
 }
-/* Gold hairline along the top edge — the premium accent. */
+/* Gold hairline along the top edge - the premium accent. */
 .sticky-cta::before {
   content: "";
   position: absolute;
@@ -3137,7 +3142,7 @@ body.modal-open .sticky-cta {
   color: var(--ink);
 }
 
-/* ── Responsive: 380px — keep bar buttons tappable on tiny phones */
+/* ── Responsive: 380px - keep bar buttons tappable on tiny phones */
 @media (max-width: 380px) {
   .sticky-cta {
     padding-inline: 10px;
@@ -3152,7 +3157,7 @@ body.modal-open .sticky-cta {
   }
 }
 
-/* ── Responsive: 560px — reveal the event line, buttons shrink-wrap */
+/* ── Responsive: 560px - reveal the event line, buttons shrink-wrap */
 @media (min-width: 560px) {
   .sticky-cta-text {
     display: block;
@@ -3169,7 +3174,7 @@ body.modal-open .sticky-cta {
   }
 }
 
-/* ── Responsive: 820px — larger event line, comfortable gutters */
+/* ── Responsive: 820px - larger event line, comfortable gutters */
 @media (min-width: 820px) {
   .sticky-cta {
     padding-block: 13px;
@@ -3179,7 +3184,7 @@ body.modal-open .sticky-cta {
   .sticky-cta-urgency { display: inline-block; }
 }
 
-/* ── Responsive: 1080px — detached, centred "floating pill" so the
+/* ── Responsive: 1080px - detached, centred "floating pill" so the
    bar reads as a premium element rather than browser chrome. */
 @media (min-width: 1080px) {
   .sticky-cta {
